@@ -1,0 +1,25 @@
+<div class="start-screen">
+  <div class="start-content">
+    <div class="game-title">
+      <span class="title-eyebrow">Sang Tag 2</span>
+      <h1 class="title-main">Yu-Gi-Oh</h1>
+      <p class="title-sub">Companion App</p>
+    </div>
+
+    <div class="start-actions">
+      @if (service.isStarted()) {
+        <button class="btn btn-primary btn-block" (click)="continueGame()">
+          Continue &mdash; Level {{ service.level() }}
+        </button>
+        <button class="btn btn-secondary btn-block" (click)="startNewGame()">
+          New Game
+        </button>
+      } @else {
+        <button class="btn btn-primary btn-block" (click)="startNewGame()">
+          Start at Level 1
+        </button>
+      }
+      <button class="btn btn-admin btn-block" (click)="goToAdmin()">Admin-Bereich</button>
+    </div>
+  </div>
+</div>

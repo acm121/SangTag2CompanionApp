@@ -1,0 +1,244 @@
+<div class="rd-screen">
+  <header class="rd-header">
+    <button class="back-btn" (click)="goBack()">&larr; Back</button>
+    <span class="rd-label">Minigame</span>
+  </header>
+
+  @if (challenge()) {
+
+    <!-- ── Rules ───────────────────────────────────────────────────── -->
+    @if (phase() === 'rules') {
+      <div class="rd-card">
+        <h1 class="rd-title">{{ challenge()!.title }}</h1>
+        <p class="rd-description">{{ challenge()!.description }}</p>
+
+        <div class="rules-block">
+          <p class="rules-heading">How it works</p>
+          <ul class="rules-list">
+            <li>Your <strong>opponent</strong> rolls <strong>3 dice</strong> and may reroll 1 of them.</li>
+            <li>You then banish cards <strong>face-down</strong> from the top of your Deck.</li>
+            <li>Every <strong>2 banished cards = 1 die</strong> for you.</li>
+            <li>Roll your dice. Your total must be <strong>strictly higher</strong> than your opponent's to win.</li>
+          </ul>
+        </div>
+
+        <button class="btn btn-primary btn-block" (click)="startGame()">Start</button>
+      </div>
+    }
+
+    <!-- ── Opponent phase ─────────────────────────────────────────── -->
+    @if (phase() === 'opponent') {
+      <div class="rd-card">
+        <p class="phase-tag phase-tag--opp">Gegner</p>
+        <h2 class="rd-title">Gegner würfelt</h2>
+
+        @if (!opponentRolled()) {
+          <p class="rd-description">Gib das Handy deinem Gegner zum Würfeln.</p>
+          <div class="dice-row">
+            <span class="die die--empty">?</span>
+            <span class="die die--empty">?</span>
+            <span class="die die--empty">?</span>
+          </div>
+          <button class="btn btn-primary btn-block" [disabled]="isRolling()" (click)="rollOpponent()">
+            Würfeln!
+          </button>
+        } @else {
+          <!-- Dice after roll — tappable for reroll selection -->
+          <div class="dice-row">
+            @for (d of opponentDice(); track $index) {
+              <button
+                class="die"
+                [class.die--selected]="selectedDie() === $index"
+                [class.die--rolling]="isRolling()"
+                [class.die--locked]="rerollUsed()"
+                (click)="selectDie($index)"
+                [disabled]="rerollUsed() || isRolling()"
+              >{{ diceFace(d) }}</button>
+            }
+          </div>
+
+          <p class="dice-total">Gesamt: <strong>{{ opponentTotal() }}</strong></p>
+
+          <!-- Reroll flow -->
+          @if (!rerollUsed() && !isRolling()) {
+            @if (selectedDie() !== null) {
+              <p class="hint-text">Würfel {{ (selectedDie() ?? 0) + 1 }} ausgewählt</p>
+              <div class="two-btns">
+                <button class="btn-outline" (click)="selectDie(selectedDie()!)">Abbrechen</button>
+                <button class="btn btn-primary" (click)="rerollSelected()">Neu würfeln</button>
+              </div>
+              <button class="btn-ghost btn-block" (click)="finishOpponent()">Weiter ohne Neu-Würfeln</button>
+            } @else {
+              <p class="hint-text">Tippe auf einen Würfel um ihn auszuwählen — oder direkt weiter.</p>
+              <button class="btn btn-primary btn-block" (click)="finishOpponent()">
+                Weiter &rarr;
+              </button>
+            }
+          }
+
+          @if (rerollUsed() && !isRolling()) {
+            <button class="btn btn-primary btn-block" (click)="finishOpponent()">
+              Weiter &rarr;
+            </button>
+          }
+        }
+      </div>
+    }
+
+    <!-- ── Banish phase ───────────────────────────────────────────── -->
+    @if (phase() === 'banish') {
+      <div class="rd-card">
+        <p class="phase-tag phase-tag--you">Du</p>
+        <h2 class="rd-title">Karten verbannen</h2>
+
+        <!-- Show what opponent got -->
+        <div class="target-box">
+          <p class="target-label">Gegner-Ergebnis</p>
+          <p class="target-value">{{ opponentTotal() }}</p>
+          <div class="mini-dice-row">
+            @for (d of opponentDice(); track $index) {
+              <span class="mini-die">{{ diceFace(d) }}</span>
+            }
+          </div>
+        </div>
+
+        <!-- Banish card stepper -->
+        <div class="banish-section">
+          <p class="banish-label">Wie viele Karten verbannst du?</p>
+          <div class="stepper">
+            <button class="step-btn" (click)="removeCards()" [disabled]="banishedCards() === 0">−</button>
+            <div class="step-display">
+              <span class="step-num">{{ banishedCards() }}</span>
+              <span class="step-unit">Karten</span>
+            </div>
+            <button class="step-btn" (click)="addCards()">+</button>
+          </div>
+
+          <div class="dice-yield" [class.dice-yield--zero]="challengerDiceCount() === 0">
+            <span class="yield-eq">= {{ challengerDiceCount() }}</span>
+            <span class="yield-label">Würfel für dich</span>
+          </div>
+
+          @if (challengerDiceCount() === 0) {
+            <p class="warn-text">⚠ Mit 0 Würfeln kannst du nicht gewinnen!</p>
+          }
+        </div>
+
+        <button class="btn btn-primary btn-block" (click)="startChallengerRoll()">
+          Los! Würfeln &rarr;
+        </button>
+      </div>
+    }
+
+    <!-- ── Challenger phase ───────────────────────────────────────── -->
+    @if (phase() === 'challenger') {
+      <div class="rd-card">
+        <p class="phase-tag phase-tag--you">Du</p>
+        <h2 class="rd-title">Du würfelst</h2>
+
+        <div class="target-mini">
+          Ziel: mehr als <strong>{{ opponentTotal() }}</strong>
+        </div>
+
+        <!-- Dice: placeholders before roll, live values during/after -->
+        <div class="dice-row dice-row--wrap">
+          @if (challengerDice().length === 0) {
+            @for (item of challengerPlaceholders(); track $index) {
+              <span class="die die--empty">?</span>
+            }
+          } @else {
+            @for (d of challengerDice(); track $index) {
+              <span class="die die--locked" [class.die--rolling]="isRolling()">
+                {{ diceFace(d) }}
+              </span>
+            }
+          }
+        </div>
+
+        @if (!challengerRolled() && !isRolling()) {
+          <button class="btn btn-primary btn-block" (click)="rollChallenger()">
+            Würfeln!
+          </button>
+        }
+
+        @if (challengerRolled() && !isRolling()) {
+          <p class="dice-total">Gesamt: <strong>{{ challengerTotal() }}</strong></p>
+
+          <p class="outcome-line"
+             [class.outcome-line--win]="challengerBeatsOpponent()"
+             [class.outcome-line--lose]="!challengerBeatsOpponent()">
+            @if (challengerBeatsOpponent()) {
+              &#10003;&nbsp;{{ challengerTotal() }} &gt; {{ opponentTotal() }} — Gewonnen!
+            } @else if (challengerTotal() === opponentTotal()) {
+              &#8776;&nbsp;{{ challengerTotal() }} = {{ opponentTotal() }} — Unentschieden → Verloren
+            } @else {
+              &#10007;&nbsp;{{ challengerTotal() }} &lt; {{ opponentTotal() }} — Verloren
+            }
+          </p>
+
+          <button class="btn btn-primary btn-block" (click)="proceed()">
+            Ergebnis ansehen &rarr;
+          </button>
+        }
+      </div>
+    }
+
+    <!-- ── Result ─────────────────────────────────────────────────── -->
+    @if (phase() === 'result') {
+      <div class="rd-card">
+
+        @if (won()) {
+          <div class="result-won">
+            <p class="result-icon">&#127942;</p>
+            <h2 class="result-title">Challenge Complete!</h2>
+            <div class="prize-box">
+              <p class="prize-text">Take 1 Prize Card from your side to your hand!</p>
+            </div>
+          </div>
+        } @else {
+          <div class="result-lost">
+            <p class="result-icon">&#10007;</p>
+            <h2 class="result-title">Challenge Failed!</h2>
+            @if (challenge()!.penalty) {
+              <div class="penalty-box">
+                <p class="penalty-label">Penalty</p>
+                <p class="penalty-text">{{ challenge()!.penalty }}</p>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- Score breakdown -->
+        <div class="score-compare">
+          <div class="score-row" [class.score-row--winner]="won() === true">
+            <span class="sc-who">Du</span>
+            <span class="sc-dice">
+              @for (d of challengerDice(); track $index) {
+                <span class="mini-die">{{ diceFace(d) }}</span>
+              }
+              @if (challengerDice().length === 0) {
+                <span class="sc-nodice">—</span>
+              }
+            </span>
+            <span class="sc-total">{{ challengerTotal() }}</span>
+          </div>
+          <div class="score-row" [class.score-row--winner]="won() === false">
+            <span class="sc-who">Gegner</span>
+            <span class="sc-dice">
+              @for (d of opponentDice(); track $index) {
+                <span class="mini-die">{{ diceFace(d) }}</span>
+              }
+            </span>
+            <span class="sc-total">{{ opponentTotal() }}</span>
+          </div>
+        </div>
+
+        <p class="retry-hint">You may retry this challenge next turn.</p>
+        <button class="btn btn-primary btn-block" (click)="finish()">
+          Back to Dashboard
+        </button>
+      </div>
+    }
+
+  }
+</div>

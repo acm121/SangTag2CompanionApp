@@ -1,0 +1,11 @@
+<div class="admin-reset">
+  @if (!confirmVisible()) {
+    <button class="btn-reset" (click)="showConfirm()">Reset Game</button>
+  } @else {
+    <div class="confirm-row">
+      <span class="confirm-text">Reset all progress?</span>
+      <button class="btn-confirm btn-confirm-no" (click)="cancel()">No</button>
+      <button class="btn-confirm btn-confirm-yes" (click)="confirm()">Yes, Reset</button>
+    </div>
+  }
+</div>

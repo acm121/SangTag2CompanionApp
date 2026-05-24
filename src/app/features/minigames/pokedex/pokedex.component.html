@@ -1,0 +1,211 @@
+<div class="pd-screen">
+
+  <!-- Header hidden during active gameplay to maximise screen space -->
+  @if (phase() !== 'p1playing' && phase() !== 'p2playing') {
+    <header class="pd-header">
+      <button class="back-btn" (click)="goBack()">&larr; Back</button>
+      <span class="pd-label">Minigame</span>
+    </header>
+  }
+
+  @if (challenge()) {
+
+    <!-- ── Rules ──────────────────────────────────────────────────── -->
+    @if (phase() === 'rules') {
+      <div class="pd-card">
+        <h1 class="pd-title">{{ challenge()!.title }}</h1>
+        <p class="pd-description">{{ challenge()!.description }}</p>
+
+        <div class="rules-block">
+          <p class="rules-heading">How it works</p>
+          <ul class="rules-list">
+            <li>A random Pokémon from your binder appears on screen — name and picture.</li>
+            <li>Press <strong>Los!</strong> to start the stopwatch, then search your binder.</li>
+            <li>Once you find it, press <strong>Gefunden! ✓</strong>. The next Pokémon loads immediately.</li>
+            <li>Each player searches for <strong>{{ roundsPerPlayer }} Pokémon</strong> in a row.</li>
+            <li><strong>Lowest total time wins!</strong></li>
+          </ul>
+        </div>
+
+        @if (loadError()) {
+          <div class="error-box">
+            ⚠ Pokémon konnten nicht geladen werden. Bitte Internetverbindung prüfen.
+          </div>
+        }
+
+        <button class="btn btn-primary btn-block" (click)="startLoading()">
+          Pokémon laden &amp; starten
+        </button>
+      </div>
+    }
+
+    <!-- ── Loading ────────────────────────────────────────────────── -->
+    @if (phase() === 'loading') {
+      <div class="pd-card pd-loading">
+        <div class="spinner"></div>
+        <p class="loading-text">Pokémon werden geladen…</p>
+        <p class="loading-sub">Das dauert nur einen Moment.</p>
+      </div>
+    }
+
+    <!-- ── P1 Ready ───────────────────────────────────────────────── -->
+    @if (phase() === 'p1ready') {
+      <div class="pd-card">
+        <span class="player-badge player-badge--p1">Spieler 1</span>
+        <h2 class="pd-title">Du bist dran!</h2>
+        <p class="pd-description">
+          Halte deinen Binder bereit. Sobald du auf <strong>Los!</strong> drückst,
+          startet der Stoppuhr sofort — such so schnell du kannst!
+        </p>
+        <p class="round-preview">Du suchst <strong>{{ roundsPerPlayer }} Pokémon</strong> hintereinander.</p>
+        <button class="btn btn-primary btn-block" (click)="beginP1()">Los!</button>
+      </div>
+    }
+
+    <!-- ── P1 Playing ─────────────────────────────────────────────── -->
+    @if (phase() === 'p1playing' && currentPokemon()) {
+      <div class="play-layout">
+
+        <div class="play-header">
+          <span class="player-tag player-tag--p1">Spieler 1</span>
+          <span class="round-tag">{{ currentRound() + 1 }} / {{ roundsPerPlayer }}</span>
+        </div>
+
+        <div class="pokemon-display">
+          <img
+            class="pokemon-img"
+            [src]="spriteUrl()"
+            [alt]="currentPokemon()!.nameDE"
+          />
+          <p class="pokemon-name">{{ currentPokemon()!.nameDE }}</p>
+          <p class="dex-num">#{{ currentPokemon()!.id }}</p>
+        </div>
+
+        <div class="timer-bar">
+          <p class="stopwatch">{{ stopwatchDisplay() }}</p>
+        </div>
+
+        <div class="play-footer">
+          <button class="btn-found" (click)="found()">Gefunden! &#10003;</button>
+        </div>
+
+      </div>
+    }
+
+    <!-- ── P1 Done ────────────────────────────────────────────────── -->
+    @if (phase() === 'p1done') {
+      <div class="pd-card">
+        <span class="player-badge player-badge--p1">Spieler 1</span>
+        <h2 class="pd-title">Fertig!</h2>
+
+        <div class="total-box">
+          <p class="total-label">Gesamtzeit</p>
+          <p class="total-time">{{ p1TotalDisplay() }}</p>
+        </div>
+
+        <ul class="round-list">
+          @for (t of p1Times(); track $index) {
+            <li>
+              <span class="rl-round">Runde {{ $index + 1 }}</span>
+              <span class="rl-time">{{ formatMs(t) }}</span>
+            </li>
+          }
+        </ul>
+
+        <p class="pd-description">Gib das Handy an Spieler 2 weiter. Nicht spicken! 👀</p>
+        <button class="btn btn-primary btn-block" (click)="goToP2Ready()">
+          Spieler 2 ist dran &rarr;
+        </button>
+      </div>
+    }
+
+    <!-- ── P2 Ready ───────────────────────────────────────────────── -->
+    @if (phase() === 'p2ready') {
+      <div class="pd-card">
+        <span class="player-badge player-badge--p2">Spieler 2</span>
+        <h2 class="pd-title">Du bist dran!</h2>
+        <p class="pd-description">
+          Halte deinen Binder bereit. Sobald du auf <strong>Los!</strong> drückst,
+          startet der Stoppuhr sofort — such so schnell du kannst!
+        </p>
+        <p class="round-preview">Du suchst <strong>{{ roundsPerPlayer }} Pokémon</strong> hintereinander.</p>
+        <button class="btn btn-primary btn-block" (click)="beginP2()">Los!</button>
+      </div>
+    }
+
+    <!-- ── P2 Playing ─────────────────────────────────────────────── -->
+    @if (phase() === 'p2playing' && currentPokemon()) {
+      <div class="play-layout">
+
+        <div class="play-header">
+          <span class="player-tag player-tag--p2">Spieler 2</span>
+          <span class="round-tag">{{ currentRound() + 1 }} / {{ roundsPerPlayer }}</span>
+        </div>
+
+        <div class="pokemon-display">
+          <img
+            class="pokemon-img"
+            [src]="spriteUrl()"
+            [alt]="currentPokemon()!.nameDE"
+          />
+          <p class="pokemon-name">{{ currentPokemon()!.nameDE }}</p>
+          <p class="dex-num">#{{ currentPokemon()!.id }}</p>
+        </div>
+
+        <div class="timer-bar">
+          <p class="stopwatch">{{ stopwatchDisplay() }}</p>
+        </div>
+
+        <div class="play-footer">
+          <button class="btn-found" (click)="found()">Gefunden! &#10003;</button>
+        </div>
+
+      </div>
+    }
+
+    <!-- ── Result ─────────────────────────────────────────────────── -->
+    @if (phase() === 'result') {
+      <div class="pd-card">
+
+        @if (p1Won()) {
+          <div class="result-won">
+            <p class="result-icon">&#127942;</p>
+            <h2 class="result-title">Challenge Complete!</h2>
+            <div class="prize-box">
+              <p class="prize-text">Take 1 Prize Card from your side to your hand!</p>
+            </div>
+          </div>
+        } @else {
+          <div class="result-lost">
+            <p class="result-icon">&#10007;</p>
+            <h2 class="result-title">Challenge Failed!</h2>
+            @if (challenge()!.penalty) {
+              <div class="penalty-box">
+                <p class="penalty-label">Penalty</p>
+                <p class="penalty-text">{{ challenge()!.penalty }}</p>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- Times side-by-side -->
+        <div class="times-compare">
+          <div class="time-row" [class.time-row--winner]="p1Won()">
+            <span class="tr-player">Spieler 1</span>
+            <span class="tr-time">{{ p1TotalDisplay() }}</span>
+          </div>
+          <div class="time-row" [class.time-row--winner]="!p1Won()">
+            <span class="tr-player">Spieler 2</span>
+            <span class="tr-time">{{ p2TotalDisplay() }}</span>
+          </div>
+        </div>
+
+        <p class="retry-hint">You may retry this challenge next turn.</p>
+        <button class="btn btn-primary btn-block" (click)="finish()">
+          Back to Dashboard
+        </button>
+      </div>
+    }
+
+  }
+</div>

@@ -1,0 +1,92 @@
+<div class="sr-screen">
+
+  <header class="sr-header">
+    <button class="back-btn" (click)="goBack()">&larr; Back</button>
+    <span class="sr-label">Minigame</span>
+  </header>
+
+  @if (challenge()) {
+
+    <!-- ── Phase: Rules ─────────────────────────────────────────── -->
+    @if (phase() === 'rules') {
+      <div class="sr-card">
+        <h1 class="sr-title">{{ challenge()!.title }}</h1>
+        <p class="sr-description">{{ challenge()!.description }}</p>
+
+        @if (challenge()!.activationCondition) {
+          <div class="activation-banner">
+            <p class="activation-label">&#9888; Activation condition</p>
+            <p class="activation-text">{{ challenge()!.activationCondition }}</p>
+          </div>
+        }
+
+        <div class="rules-block">
+          <p class="rules-heading">How it works</p>
+          <ul class="rules-list">
+            <li>Activate immediately after your <strong>Draw Phase on Turn 1</strong>.</li>
+            <li>Press <strong>Start Timer</strong> — you have <strong>30 seconds</strong> to complete your turn.</li>
+            <li>Press <strong>My Turn is Done!</strong> before the timer runs out to win.</li>
+            <li>If the timer hits zero, the challenge fails.</li>
+          </ul>
+        </div>
+
+        <button class="btn btn-primary btn-block" (click)="startTimer()">
+          Start Timer
+        </button>
+      </div>
+    }
+
+    <!-- ── Phase: Running ───────────────────────────────────────── -->
+    @if (phase() === 'running') {
+      <div class="sr-card sr-card--running">
+        <p class="running-hint">Complete your turn!</p>
+
+        <div class="timer-display">
+          <span class="timer-number" [class.timer-low]="isLow()">{{ timeLeft() }}</span>
+          <span class="timer-unit">seconds</span>
+        </div>
+
+        <div class="timer-bar-track">
+          <div class="timer-bar-fill" [style.width]="progress() + '%'" [class.timer-bar-low]="isLow()"></div>
+        </div>
+
+        <button class="btn btn-done btn-block" (click)="onDone()">
+          My Turn is Done! &nbsp;&#10003;
+        </button>
+      </div>
+    }
+
+    <!-- ── Phase: Result ────────────────────────────────────────── -->
+    @if (phase() === 'result') {
+      <div class="sr-card">
+
+        @if (won()) {
+          <div class="result-won">
+            <p class="result-icon">&#10003;</p>
+            <h2 class="result-title">Challenge Complete!</h2>
+            <div class="prize-box">
+              <p class="prize-text">Take 1 Prize Card from your side to your hand!</p>
+            </div>
+          </div>
+        } @else {
+          <div class="result-lost">
+            <p class="result-icon">&#10007;</p>
+            <h2 class="result-title">Time's up!</h2>
+            @if (challenge()!.penalty) {
+              <div class="penalty-box">
+                <p class="penalty-label">Penalty</p>
+                <p class="penalty-text">{{ challenge()!.penalty }}</p>
+              </div>
+            }
+            <p class="retry-hint">You may retry this challenge next turn.</p>
+          </div>
+        }
+
+        <button class="btn btn-primary btn-block" (click)="finish()">
+          Back to Dashboard
+        </button>
+      </div>
+    }
+
+  }
+</div>

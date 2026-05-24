@@ -1,0 +1,402 @@
+@bg:         #f7f6f3;
+@surface:    #ffffff;
+@border:     #e0ddd8;
+@text:       #1a1917;
+@text-muted: #706e6b;
+@accent:     #b89a3a;
+@accent-bg:  #faf3e0;
+@success:    #2e7d52;
+@success-bg: #edf7f1;
+@danger:     #b83232;
+@danger-bg:  #fdf0f0;
+@radius:     8px;
+@radius-sm:  4px;
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: @bg;
+}
+
+.eg-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+// ── Header ──────────────────────────────────────────────────────
+.eg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: @surface;
+  border-bottom: 1px solid @border;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: @text;
+  cursor: pointer;
+  padding: 4px 0;
+  font-family: inherit;
+}
+
+.eg-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: @text-muted;
+}
+
+// ── Rules / Result card ──────────────────────────────────────────
+.eg-card {
+  flex: 1;
+  padding: 24px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.eg-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: @text;
+}
+
+.eg-description {
+  font-size: 14px;
+  color: @text-muted;
+  line-height: 1.6;
+}
+
+.activation-banner {
+  background: @accent-bg;
+  border: 1.5px solid #e5d090;
+  border-radius: @radius;
+  padding: 12px 14px;
+}
+
+.activation-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @accent;
+  margin-bottom: 4px;
+}
+
+.activation-text {
+  font-size: 13px;
+  color: @text;
+  line-height: 1.5;
+}
+
+.rules-block {
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: @radius;
+  padding: 16px;
+}
+
+.rules-heading {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @text-muted;
+  margin-bottom: 12px;
+}
+
+.rules-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  li {
+    font-size: 13px;
+    color: @text;
+    line-height: 1.5;
+    padding-left: 16px;
+    position: relative;
+
+    &::before {
+      content: '·';
+      position: absolute;
+      left: 4px;
+      color: @text-muted;
+    }
+  }
+}
+
+// ── Game layout ───────────────────────────────────────────────────
+// Fills the full viewport height — header is hidden during gameplay
+.game-layout {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+// ── Player halves ────────────────────────────────────────────────
+.player-half {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 16px 20px;
+
+  &--p2 {
+    // Rotate the entire section so the opposing player can read it normally
+    transform: rotate(180deg);
+    border-bottom: 2px dashed @border;
+  }
+
+  &--p1 {
+    border-top: 2px dashed @border;
+  }
+}
+
+.score-badge {
+  font-size: 15px;
+  font-weight: 600;
+  color: @text-muted;
+  letter-spacing: 0.04em;
+}
+
+.buzzer-btn {
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: @text;
+  color: @surface;
+  font-size: 17px;
+  font-weight: 800;
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transition: transform 0.08s, box-shadow 0.08s;
+
+  &:active {
+    transform: scale(0.91);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.buzzed-label {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: @accent;
+}
+
+.waiting-hint {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @text-muted;
+  opacity: 0.45;
+}
+
+// ── Center puzzle area ────────────────────────────────────────────
+.puzzle-area {
+  flex-shrink: 0;
+  padding: 0 16px;
+  background: @surface;
+  border-top: 1px solid @border;
+  border-bottom: 1px solid @border;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.emoji-display {
+  font-size: 46px;
+  line-height: 1.25;
+  text-align: center;
+  letter-spacing: 6px;
+  padding: 14px 0;
+
+  &--flipped {
+    transform: rotate(180deg);
+    border-bottom: 1px dashed @border;
+  }
+
+  & + .puzzle-controls {
+    border-bottom: 1px dashed @border;
+  }
+}
+
+.puzzle-controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.score-strip {
+  font-size: 13px;
+  font-weight: 600;
+  color: @text-muted;
+  letter-spacing: 0.05em;
+}
+
+.btn-skip {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: @text-muted;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 2px 8px;
+  opacity: 0.6;
+  text-decoration: underline;
+
+  &:active { opacity: 1; }
+}
+
+.buzzed-who {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @accent;
+}
+
+.btn-reveal {
+  background: @accent-bg;
+  border: 1.5px solid #e5d090;
+  border-radius: @radius;
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 700;
+  color: @accent;
+  cursor: pointer;
+  font-family: inherit;
+
+  &:active { opacity: 0.8; }
+}
+
+// ── Answer reveal ────────────────────────────────────────────────
+.answer-reveal {
+  text-align: center;
+}
+
+.answer-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @text-muted;
+  margin-bottom: 4px;
+}
+
+.answer-text {
+  font-size: 24px;
+  font-weight: 700;
+  color: @text;
+  line-height: 1.2;
+}
+
+// ── Outcome buttons ──────────────────────────────────────────────
+.outcome-btns {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+
+  .btn-correct,
+  .btn-wrong {
+    flex: 1;
+    padding: 14px 8px;
+    border-radius: @radius;
+    border: 1.5px solid;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+
+    &:active { opacity: 0.8; }
+  }
+
+  .btn-correct {
+    background: @success-bg;
+    color: @success;
+    border-color: #a8d8be;
+  }
+
+  .btn-wrong {
+    background: @danger-bg;
+    color: @danger;
+    border-color: #f0bcbc;
+  }
+}
+
+// ── Result ───────────────────────────────────────────────────────
+.result-won,
+.result-lost {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.result-icon {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.result-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: @text;
+}
+
+.result-won .result-icon { color: @success; }
+.result-lost .result-icon { color: @danger; }
+
+.penalty-box {
+  background: @danger-bg;
+  border: 1px solid #f0bcbc;
+  border-radius: @radius-sm;
+  padding: 12px 16px;
+}
+
+.penalty-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @danger;
+  margin-bottom: 6px;
+}
+
+.penalty-text {
+  font-size: 13px;
+  color: @text;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.retry-hint {
+  font-size: 13px;
+  color: @text-muted;
+}

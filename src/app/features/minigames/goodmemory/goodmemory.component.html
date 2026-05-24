@@ -1,0 +1,128 @@
+<div class="gm-screen">
+
+  <!-- Header hidden during the memorize countdown -->
+  @if (phase() !== 'memorize') {
+    <header class="gm-header">
+      <button class="back-btn" (click)="goBack()">&larr; Back</button>
+      <span class="gm-label">Minigame</span>
+    </header>
+  }
+
+  @if (challenge()) {
+
+    <!-- ── Rules ───────────────────────────────────────────────────── -->
+    @if (phase() === 'rules') {
+      <div class="gm-card">
+        <h1 class="gm-title">{{ challenge()!.title }}</h1>
+        <p class="gm-description">{{ challenge()!.description }}</p>
+
+        @if (challenge()!.activationCondition) {
+          <div class="activation-banner">
+            <p class="activation-label">&#9888; Activation Condition</p>
+            <p class="activation-text">{{ challenge()!.activationCondition }}</p>
+          </div>
+        }
+
+        <div class="rules-block">
+          <p class="rules-heading">How it works</p>
+          <ul class="rules-list">
+            <li>Tap <strong>Memorize!</strong> — a <strong>{{ memorizeTotal }}-second</strong> countdown begins.</li>
+            <li>Stare at your hand. Memorize every card.</li>
+            <li>When time's up, lay all hand cards <strong>face-down</strong> in front of you.</li>
+            <li>Continue your turn blind — no peeking, even at newly drawn cards.</li>
+            <li>Tap <strong>Geschafft! ✓</strong> at the end of your turn if you made zero misplays.</li>
+            <li>Any misplay or illegal action = tap <strong>Misplay ✗</strong> immediately.</li>
+          </ul>
+        </div>
+
+        <button class="btn btn-primary btn-block" (click)="startMemorize()">
+          Memorize!
+        </button>
+      </div>
+    }
+
+    <!-- ── Memorize countdown ─────────────────────────────────────── -->
+    @if (phase() === 'memorize') {
+      <div class="mem-screen" [class.mem-screen--urgent]="isUrgent()">
+        <p class="mem-label">JETZT MERKEN!</p>
+
+        <p class="mem-count" [class.mem-count--urgent]="isUrgent()">
+          {{ timeLeft() }}
+        </p>
+
+        <div class="mem-bar-track">
+          <div class="mem-bar-fill" [style.width.%]="progressPct()"></div>
+        </div>
+
+        <p class="mem-hint">Merke dir jede Karte auf deiner Hand!</p>
+      </div>
+    }
+
+    <!-- ── Playing (blind) ────────────────────────────────────────── -->
+    @if (phase() === 'playing') {
+      <div class="gm-card">
+
+        <div class="card-back-display">
+          <div class="card-back">?</div>
+          <div class="card-back card-back--offset">?</div>
+          <div class="card-back card-back--offset2">?</div>
+        </div>
+
+        <h2 class="gm-title">Hand verdeckt!</h2>
+        <p class="gm-description">
+          Lege alle Handkarten verdeckt ab und spiele weiter — ohne hineinzuschauen.
+          Neu gezogene Karten ebenfalls sofort verdeckt ablegen.
+        </p>
+
+        <div class="reminder-box">
+          <p class="reminder-label">&#9888; Regeln</p>
+          <ul class="reminder-list">
+            <li>Keine Handkarte ansehen</li>
+            <li>Beim Ausspielen: blind greifen &amp; aktivieren</li>
+            <li>Misplay oder illegale Aktion = sofort Fail drücken</li>
+          </ul>
+        </div>
+
+        <div class="outcome-btns">
+          <button class="btn-fail" (click)="fail()">&#10007; Misplay</button>
+          <button class="btn-success" (click)="succeed()">&#10003; Geschafft!</button>
+        </div>
+
+      </div>
+    }
+
+    <!-- ── Result ─────────────────────────────────────────────────── -->
+    @if (phase() === 'result') {
+      <div class="gm-card">
+
+        @if (won()) {
+          <div class="result-won">
+            <p class="result-icon">&#127942;</p>
+            <h2 class="result-title">Challenge Complete!</h2>
+            <div class="prize-box">
+              <p class="prize-text">Take 1 Prize Card from your side to your hand!</p>
+            </div>
+          </div>
+        } @else {
+          <div class="result-lost">
+            <p class="result-icon">&#10007;</p>
+            <h2 class="result-title">Challenge Failed!</h2>
+            @if (challenge()!.penalty) {
+              <div class="penalty-box">
+                <p class="penalty-label">Penalty</p>
+                <p class="penalty-text">{{ challenge()!.penalty }}</p>
+              </div>
+            }
+          </div>
+        }
+
+        <p class="retry-hint">You may retry this challenge next turn.</p>
+        <button class="btn btn-primary btn-block" (click)="finish()">
+          Back to Dashboard
+        </button>
+
+      </div>
+    }
+
+  }
+</div>

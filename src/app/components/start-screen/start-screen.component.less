@@ -1,0 +1,60 @@
+@bg:         #f7f6f3;
+@text:       #1a1917;
+@text-muted: #706e6b;
+
+.start-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+}
+
+.start-content {
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+}
+
+.game-title {
+  margin-bottom: 52px;
+}
+
+.title-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: @text-muted;
+  margin-bottom: 10px;
+}
+
+.title-main {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: @text;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.title-sub {
+  font-size: 14px;
+  color: @text-muted;
+  font-weight: 400;
+}
+
+.start-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-admin {
+  background: transparent;
+  color: @text-muted;
+  border: 1.5px solid @text-muted;
+  opacity: 0.6;
+  &:active { opacity: 0.4; }
+}

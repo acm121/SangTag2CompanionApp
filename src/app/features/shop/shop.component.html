@@ -1,0 +1,78 @@
+<div class="shop-screen">
+
+  <!-- Header -->
+  <header class="shop-header">
+    <button class="back-btn" (click)="goBack()">&larr; Back</button>
+    <span class="shop-label">Shop</span>
+  </header>
+
+  <div class="shop-body">
+
+    <!-- Token balance -->
+    <div class="balance-card">
+      <p class="balance-label">Deine Challenge Tokens</p>
+      <div class="balance-display">
+        <span class="balance-icon">&#9733;</span>
+        <span class="balance-count">{{ service.tokens() }}</span>
+      </div>
+      <p class="balance-hint">Verdiene Tokens indem du Challenges abschließt.</p>
+    </div>
+
+    <!-- Prize grid -->
+    <div class="grid-section">
+      <p class="grid-title">Was du gewinnen kannst</p>
+      <div class="item-grid">
+        @for (item of items; track item.id; let i = $index) {
+          <div class="grid-cell"
+               [class.grid-cell--depleted]="depletedIds().has(item.id)"
+               [class.grid-cell--scanning]="phase() === 'scanning' && highlightIdx() === i"
+               [class.grid-cell--winner]="phase() === 'result' && highlightIdx() === i">
+            <img [src]="item.image" [alt]="item.label" class="cell-img" loading="lazy">
+            @if (item.isPack) {
+              <span class="pack-badge">PACK</span>
+            }
+            @if (depletedIds().has(item.id)) {
+              <span class="depleted-overlay">&#10003;</span>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Result banner -->
+    @if (phase() === 'result' && wonItem()) {
+      <div class="result-banner">
+        <p class="result-emoji">🎉</p>
+        <p class="result-title">Du hast gewonnen!</p>
+        <p class="result-item">{{ wonItem()!.label }}</p>
+        @if (wonItem()!.isPack) {
+          <p class="result-hint">Zieh dir deinen Pack!</p>
+        } @else {
+          <p class="result-hint">Hol dir deinen Snack!</p>
+        }
+        <button class="ok-btn" (click)="resetResult()">OK</button>
+      </div>
+    }
+
+    <!-- Redeem / empty state -->
+    @if (phase() !== 'result') {
+      @if (allDepleted()) {
+        <div class="empty-state">
+          <p class="empty-icon">🎊</p>
+          <p class="empty-text">Alles wurde gewonnen!</p>
+        </div>
+      } @else {
+        <button class="redeem-btn" [disabled]="!canRedeem()" (click)="redeem()">
+          @if (phase() === 'scanning') {
+            Wird ausgewählt…
+          } @else if (service.tokens() < 1) {
+            Keine Tokens vorhanden
+          } @else {
+            &#9733;&nbsp;1 Token einlösen
+          }
+        </button>
+      }
+    }
+
+  </div>
+</div>

@@ -1,0 +1,124 @@
+<div class="mk-screen">
+
+  <header class="mk-header">
+    <button class="back-btn" (click)="goBack()">&larr; Back</button>
+    <span class="mk-label">Minigame</span>
+  </header>
+
+  @if (challenge()) {
+
+    <!-- ── Phase: Rules ─────────────────────────────────────────── -->
+    @if (phase() === 'rules') {
+      <div class="mk-card">
+        <h1 class="mk-title">{{ challenge()!.title }}</h1>
+        <p class="mk-description">{{ challenge()!.description }}</p>
+
+        @if (challenge()!.activationCondition) {
+          <div class="activation-banner">
+            <p class="activation-label">&#9888; Activation condition</p>
+            <p class="activation-text">{{ challenge()!.activationCondition }}</p>
+          </div>
+        }
+
+        <div class="rules-block">
+          <p class="rules-heading">How it works</p>
+          <ul class="rules-list">
+            <li>Pick a track — random or from the list.</li>
+            <li>Both players race on that track.</li>
+            <li>You must finish in a <strong>higher position</strong> than your opponent.</li>
+            <li>If your opponent finishes ahead, the challenge fails.</li>
+          </ul>
+        </div>
+
+        <div class="pick-btns">
+          <button class="btn btn-primary" (click)="pickRandom()">&#127922; Random Map</button>
+          <button class="btn btn-secondary" (click)="openChoose()">Browse Tracks</button>
+        </div>
+      </div>
+    }
+
+    <!-- ── Phase: Choose ───────────────────────────────────────── -->
+    @if (phase() === 'choose') {
+      <div class="mk-card">
+        <p class="choose-heading">Choose a Track</p>
+        <ul class="track-list">
+          @for (track of tracks; track track) {
+            <li>
+              <button class="track-item" (click)="selectTrack(track)">{{ track }}</button>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+
+    <!-- ── Phase: Map ──────────────────────────────────────────── -->
+    @if (phase() === 'map') {
+      <div class="mk-card mk-card--center">
+        <p class="phase-hint">Your Track</p>
+
+        <div class="track-card">
+          <p class="track-name">{{ selectedTrack() }}</p>
+        </div>
+
+        @if (pickedRandomly()) {
+          <button class="btn-reroll" (click)="reroll()">&#8635; Reroll</button>
+        }
+
+        <button class="btn btn-primary btn-block" (click)="startRace()">
+          Let's Race! &rarr;
+        </button>
+      </div>
+    }
+
+    <!-- ── Phase: Outcome ─────────────────────────────────────── -->
+    @if (phase() === 'outcome') {
+      <div class="mk-card mk-card--center">
+        <p class="phase-hint">Race finished — who won?</p>
+
+        <div class="outcome-btns">
+          <button class="btn-lost" (click)="onLost()">
+            I Lost
+            <small>Challenge fails</small>
+          </button>
+          <button class="btn-won" (click)="onWon()">
+            I Won! &#127942;
+            <small>Challenge complete</small>
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- ── Phase: Result ──────────────────────────────────────── -->
+    @if (phase() === 'result') {
+      <div class="mk-card">
+
+        @if (won()) {
+          <div class="result-won">
+            <p class="result-icon">&#127942;</p>
+            <h2 class="result-title">Challenge Complete!</h2>
+            <div class="prize-box">
+              <p class="prize-text">Take 1 Prize Card from your side to your hand!</p>
+            </div>
+          </div>
+        } @else {
+          <div class="result-lost">
+            <p class="result-icon">&#10007;</p>
+            <h2 class="result-title">Challenge Failed!</h2>
+            @if (challenge()!.penalty) {
+              <div class="penalty-box">
+                <p class="penalty-label">Penalty</p>
+                <p class="penalty-text">{{ challenge()!.penalty }}</p>
+              </div>
+            }
+            <p class="retry-hint">You may retry this challenge next turn.</p>
+          </div>
+        }
+
+        <button class="btn btn-primary btn-block" (click)="finish()">
+          Back to Dashboard
+        </button>
+      </div>
+    }
+
+  }
+</div>

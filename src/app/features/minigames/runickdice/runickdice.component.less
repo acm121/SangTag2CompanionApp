@@ -1,0 +1,542 @@
+@bg:         #f7f6f3;
+@surface:    #ffffff;
+@border:     #e0ddd8;
+@text:       #1a1917;
+@text-muted: #706e6b;
+@accent:     #b89a3a;
+@accent-bg:  #faf3e0;
+@success:    #2e7d52;
+@success-bg: #edf7f1;
+@danger:     #b83232;
+@danger-bg:  #fdf0f0;
+@opp-color:  #b83232;
+@opp-bg:     #fdf0f0;
+@you-color:  #2563eb;
+@you-bg:     #eff6ff;
+@radius:     8px;
+@radius-sm:  4px;
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: @bg;
+}
+
+.rd-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+// ── Header ──────────────────────────────────────────────────────────────────
+.rd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: @surface;
+  border-bottom: 1px solid @border;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: @text;
+  cursor: pointer;
+  padding: 4px 0;
+  font-family: inherit;
+}
+
+.rd-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: @text-muted;
+}
+
+// ── Card ────────────────────────────────────────────────────────────────────
+.rd-card {
+  flex: 1;
+  padding: 24px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rd-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: @text;
+}
+
+.rd-description {
+  font-size: 14px;
+  color: @text-muted;
+  line-height: 1.6;
+}
+
+// ── Phase tags ───────────────────────────────────────────────────────────────
+.phase-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  align-self: flex-start;
+
+  &--opp { background: @opp-bg; color: @opp-color; }
+  &--you  { background: @you-bg; color: @you-color; }
+}
+
+// ── Rules block ─────────────────────────────────────────────────────────────
+.rules-block {
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: @radius;
+  padding: 16px;
+}
+
+.rules-heading {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @text-muted;
+  margin-bottom: 12px;
+}
+
+.rules-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  li {
+    font-size: 13px;
+    color: @text;
+    line-height: 1.5;
+    padding-left: 16px;
+    position: relative;
+
+    &::before {
+      content: '·';
+      position: absolute;
+      left: 4px;
+      color: @text-muted;
+    }
+  }
+}
+
+// ── Dice ────────────────────────────────────────────────────────────────────
+.dice-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+
+  &--wrap { flex-wrap: wrap; }
+}
+
+.die {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 46px;
+  background: @surface;
+  border: 2px solid @border;
+  border-radius: @radius;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.1s, background 0.1s, box-shadow 0.1s;
+  line-height: 1;
+  flex-shrink: 0;
+
+  &--empty {
+    font-size: 24px;
+    color: @text-muted;
+    cursor: default;
+    background: @bg;
+  }
+
+  &--selected {
+    border-color: @accent;
+    background: @accent-bg;
+    box-shadow: 0 0 0 3px rgba(184, 154, 58, 0.22);
+  }
+
+  &--locked {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  &--rolling {
+    animation: die-shake 0.075s ease-in-out infinite alternate;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.9;
+  }
+}
+
+@keyframes die-shake {
+  from { transform: rotate(-4deg) scale(1.04); }
+  to   { transform: rotate(4deg) scale(0.97); }
+}
+
+.dice-total {
+  text-align: center;
+  font-size: 15px;
+  color: @text-muted;
+
+  strong {
+    font-size: 22px;
+    color: @text;
+  }
+}
+
+// ── Hint / helper text ────────────────────────────────────────────────────────
+.hint-text {
+  font-size: 13px;
+  color: @text-muted;
+  text-align: center;
+  line-height: 1.5;
+}
+
+// ── Two-button row ────────────────────────────────────────────────────────────
+.two-btns {
+  display: flex;
+  gap: 10px;
+
+  > * { flex: 1; }
+}
+
+.btn-outline {
+  padding: 12px 16px;
+  background: @surface;
+  border: 1.5px solid @border;
+  border-radius: @radius;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: @text;
+  cursor: pointer;
+
+  &:active { background: @bg; }
+}
+
+.btn-ghost {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  color: @text-muted;
+  cursor: pointer;
+  text-decoration: underline;
+  text-align: center;
+  padding: 6px 0;
+
+  &:active { opacity: 0.7; }
+}
+
+// ── Target box (banish phase) ─────────────────────────────────────────────────
+.target-box {
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: @radius;
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.target-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @text-muted;
+  margin-bottom: 4px;
+}
+
+.target-value {
+  font-size: 48px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: @text;
+  line-height: 1;
+}
+
+.mini-dice-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.mini-die {
+  font-size: 24px;
+  line-height: 1;
+}
+
+// ── Banish stepper ────────────────────────────────────────────────────────────
+.banish-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: @radius;
+  padding: 16px;
+}
+
+.banish-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: @text;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: center;
+}
+
+.step-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid @border;
+  background: @surface;
+  font-size: 24px;
+  font-weight: 500;
+  color: @text;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  line-height: 1;
+
+  &:disabled { opacity: 0.3; cursor: default; }
+  &:active:not(:disabled) { background: @accent-bg; border-color: @accent; }
+}
+
+.step-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 72px;
+}
+
+.step-num {
+  font-size: 40px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: @text;
+  line-height: 1;
+}
+
+.step-unit {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @text-muted;
+  margin-top: 2px;
+}
+
+.dice-yield {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: @you-bg;
+  border-radius: @radius-sm;
+  border: 1px solid rgba(37, 99, 235, 0.2);
+
+  &--zero {
+    background: @danger-bg;
+    border-color: #f0bcbc;
+
+    .yield-eq, .yield-label { color: @danger; }
+  }
+}
+
+.yield-eq {
+  font-size: 20px;
+  font-weight: 800;
+  color: @you-color;
+  font-variant-numeric: tabular-nums;
+}
+
+.yield-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: @you-color;
+}
+
+.warn-text {
+  font-size: 13px;
+  color: @danger;
+  font-weight: 500;
+}
+
+// ── Challenger phase ──────────────────────────────────────────────────────────
+.target-mini {
+  font-size: 14px;
+  color: @text-muted;
+  text-align: center;
+
+  strong {
+    color: @text;
+    font-size: 17px;
+  }
+}
+
+.outcome-line {
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  padding: 12px 14px;
+  border-radius: @radius;
+
+  &--win {
+    background: @success-bg;
+    color: @success;
+    border: 1px solid #a8d8be;
+  }
+
+  &--lose {
+    background: @danger-bg;
+    color: @danger;
+    border: 1px solid #f0bcbc;
+  }
+}
+
+// ── Result ───────────────────────────────────────────────────────────────────
+.result-won,
+.result-lost {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.result-icon {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.result-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: @text;
+}
+
+.result-won .result-icon { color: @success; }
+.result-lost .result-icon { color: @danger; }
+
+.prize-box {
+  background: @success-bg;
+  border: 1px solid #a8d8be;
+  border-radius: @radius-sm;
+  padding: 12px 16px;
+}
+
+.prize-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: @success;
+  margin: 0;
+}
+
+.penalty-box {
+  background: @danger-bg;
+  border: 1px solid #f0bcbc;
+  border-radius: @radius-sm;
+  padding: 12px 16px;
+}
+
+.penalty-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @danger;
+  margin-bottom: 6px;
+}
+
+.penalty-text {
+  font-size: 13px;
+  color: @text;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+// ── Score comparison ──────────────────────────────────────────────────────────
+.score-compare {
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: @radius;
+  overflow: hidden;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid @border;
+
+  &:last-child { border-bottom: none; }
+
+  &--winner {
+    background: @success-bg;
+    .sc-who   { color: @success; font-weight: 700; }
+    .sc-total { color: @success; }
+  }
+}
+
+.sc-who {
+  width: 52px;
+  font-size: 13px;
+  font-weight: 600;
+  color: @text;
+  flex-shrink: 0;
+}
+
+.sc-dice {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.sc-nodice {
+  font-size: 16px;
+  color: @text-muted;
+}
+
+.sc-total {
+  font-size: 24px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: @text;
+  flex-shrink: 0;
+}
+
+.retry-hint {
+  font-size: 13px;
+  color: @text-muted;
+}

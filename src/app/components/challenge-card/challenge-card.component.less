@@ -1,0 +1,106 @@
+@surface:       #ffffff;
+@border:        #e0ddd8;
+@text:          #1a1917;
+@text-muted:    #706e6b;
+@accent:        #b89a3a;
+@accent-bg:     #faf3e0;
+@success:       #2e7d52;
+@success-bg:    #edf7f1;
+@success-border:#c3e6d4;
+@radius:        8px;
+@radius-sm:     4px;
+@bg:            #f7f6f3;
+
+.challenge-card {
+  background: @surface;
+  border: 1.5px solid @border;
+  border-radius: @radius;
+  padding: 14px 10px;
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    opacity: 0.82;
+  }
+
+  &.completed {
+    background: @success-bg;
+    border-color: @success-border;
+
+    .card-title {
+      color: @text-muted;
+      text-decoration: line-through;
+      text-decoration-color: #9acdb5;
+    }
+  }
+
+  &.selected {
+    border-color: @accent;
+    background: @accent-bg;
+
+    .card-title {
+      color: @text;
+    }
+  }
+
+  &.selectable:not(.completed):not(.selected) {
+    border-style: dashed;
+  }
+
+  &.disabled {
+    cursor: default;
+    opacity: 0.5;
+
+    &:active {
+      opacity: 0.5;
+    }
+  }
+}
+
+.type-badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: @text-muted;
+  background: @bg;
+  border: 1px solid @border;
+  border-radius: @radius-sm;
+  padding: 2px 4px;
+  line-height: 1;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: @text;
+  line-height: 1.35;
+}
+
+.status-icon {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1;
+
+  &.completed-icon {
+    color: @success;
+    font-weight: 700;
+  }
+
+  &.selected-icon {
+    color: @accent;
+    font-size: 9px;
+  }
+}

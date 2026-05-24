@@ -1,0 +1,269 @@
+@bg:         #f7f6f3;
+@surface:    #ffffff;
+@border:     #e0ddd8;
+@text:       #1a1917;
+@text-muted: #706e6b;
+@accent:     #b89a3a;
+@accent-bg:  #faf3e0;
+@success:    #2e7d52;
+@success-bg: #edf7f1;
+@danger:     #b83232;
+@danger-bg:  #fdf0f0;
+@radius:     8px;
+@radius-sm:  4px;
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: @bg;
+}
+
+.sr-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+// ── Header ──────────────────────────────────────────────────────
+.sr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: @surface;
+  border-bottom: 1px solid @border;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: @text;
+  cursor: pointer;
+  padding: 4px 0;
+  font-family: inherit;
+}
+
+.sr-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: @text-muted;
+}
+
+// ── Card ────────────────────────────────────────────────────────
+.sr-card {
+  flex: 1;
+  padding: 24px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &--running {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+}
+
+.sr-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: @text;
+}
+
+.sr-description {
+  font-size: 14px;
+  color: @text-muted;
+  line-height: 1.6;
+}
+
+// ── Activation Banner ───────────────────────────────────────────
+.activation-banner {
+  background: @accent-bg;
+  border: 1.5px solid #e5d090;
+  border-radius: @radius;
+  padding: 12px 14px;
+}
+
+.activation-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @accent;
+  margin-bottom: 4px;
+}
+
+.activation-text {
+  font-size: 13px;
+  color: @text;
+  line-height: 1.5;
+}
+
+// ── Rules ────────────────────────────────────────────────────────
+.rules-block {
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: @radius;
+  padding: 16px;
+}
+
+.rules-heading {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @text-muted;
+  margin-bottom: 12px;
+}
+
+.rules-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  li {
+    font-size: 13px;
+    color: @text;
+    line-height: 1.5;
+    padding-left: 16px;
+    position: relative;
+
+    &::before {
+      content: '·';
+      position: absolute;
+      left: 4px;
+      color: @text-muted;
+    }
+  }
+}
+
+// ── Timer ────────────────────────────────────────────────────────
+.running-hint {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: @text-muted;
+}
+
+.timer-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.timer-number {
+  font-size: 96px;
+  font-weight: 700;
+  color: @text;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s;
+
+  &.timer-low {
+    color: @danger;
+  }
+}
+
+.timer-unit {
+  font-size: 14px;
+  color: @text-muted;
+}
+
+.timer-bar-track {
+  width: 100%;
+  height: 4px;
+  background: @border;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.timer-bar-fill {
+  height: 100%;
+  background: @text;
+  border-radius: 2px;
+  transition: width 1s linear, background 0.3s;
+
+  &.timer-bar-low {
+    background: @danger;
+  }
+}
+
+.btn-done {
+  background: @success-bg;
+  color: @success;
+  border: 1.5px solid #a8d8be;
+  border-radius: @radius;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  width: 100%;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+// ── Result ───────────────────────────────────────────────────────
+.result-won,
+.result-lost {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.result-icon {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.result-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: @text;
+}
+
+.result-won .result-icon { color: @success; }
+.result-lost .result-icon { color: @danger; }
+
+.penalty-box {
+  background: @danger-bg;
+  border: 1px solid #f0bcbc;
+  border-radius: @radius-sm;
+  padding: 12px 16px;
+}
+
+.penalty-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @danger;
+  margin-bottom: 6px;
+}
+
+.penalty-text {
+  font-size: 13px;
+  color: @text;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.retry-hint {
+  font-size: 13px;
+  color: @text-muted;
+}

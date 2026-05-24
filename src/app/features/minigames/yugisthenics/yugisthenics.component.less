@@ -1,0 +1,311 @@
+@bg:         #f7f6f3;
+@surface:    #ffffff;
+@border:     #e0ddd8;
+@text:       #1a1917;
+@text-muted: #706e6b;
+@accent:     #b89a3a;
+@accent-bg:  #faf3e0;
+@success:    #2e7d52;
+@success-bg: #edf7f1;
+@danger:     #b83232;
+@danger-bg:  #fdf0f0;
+@radius:     8px;
+@radius-sm:  4px;
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: @bg;
+}
+
+.yg-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+// ── Header ──────────────────────────────────────────────────────
+.yg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: @surface;
+  border-bottom: 1px solid @border;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: @text;
+  cursor: pointer;
+  padding: 4px 0;
+  font-family: inherit;
+}
+
+.yg-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: @text-muted;
+}
+
+// ── Card ────────────────────────────────────────────────────────
+.yg-card {
+  flex: 1;
+  padding: 24px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &--center {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 32px;
+  }
+}
+
+.yg-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: @text;
+}
+
+.yg-description {
+  font-size: 14px;
+  color: @text-muted;
+  line-height: 1.6;
+}
+
+// ── Activation Banner ───────────────────────────────────────────
+.activation-banner {
+  background: @accent-bg;
+  border: 1.5px solid #e5d090;
+  border-radius: @radius;
+  padding: 12px 14px;
+}
+
+.activation-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @accent;
+  margin-bottom: 4px;
+}
+
+.activation-text {
+  font-size: 13px;
+  color: @text;
+  line-height: 1.5;
+}
+
+// ── Rules ────────────────────────────────────────────────────────
+.rules-block {
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: @radius;
+  padding: 16px;
+}
+
+.rules-heading {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @text-muted;
+  margin-bottom: 12px;
+}
+
+.rules-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  li {
+    font-size: 13px;
+    color: @text;
+    line-height: 1.5;
+    padding-left: 16px;
+    position: relative;
+
+    &::before {
+      content: '·';
+      position: absolute;
+      left: 4px;
+      color: @text-muted;
+    }
+  }
+}
+
+// ── Counter phase ────────────────────────────────────────────────
+.phase-hint {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: @text-muted;
+}
+
+.counter-display,
+.pushup-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.counter-number,
+.pushup-number {
+  font-size: 96px;
+  font-weight: 700;
+  color: @text;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-unit,
+.pushup-unit {
+  font-size: 14px;
+  color: @text-muted;
+}
+
+.counter-btns {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.btn-add,
+.btn-undo {
+  border-radius: 50%;
+  border: 1.5px solid @border;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:active { opacity: 0.7; }
+  &:disabled { opacity: 0.3; cursor: default; }
+}
+
+.btn-add {
+  width: 96px;
+  height: 96px;
+  font-size: 42px;
+  background: @text;
+  color: @surface;
+  border-color: @text;
+}
+
+.btn-undo {
+  width: 64px;
+  height: 64px;
+  font-size: 28px;
+  background: @surface;
+  color: @text;
+}
+
+// ── Outcome buttons ──────────────────────────────────────────────
+.outcome-btns {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+
+  .btn-won,
+  .btn-lost {
+    flex: 1;
+    padding: 16px 8px;
+    border-radius: @radius;
+    border: 1.5px solid;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.4;
+
+    small {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      margin-top: 4px;
+      opacity: 0.8;
+    }
+
+    &:active { opacity: 0.8; }
+  }
+
+  .btn-won {
+    background: @success-bg;
+    color: @success;
+    border-color: #a8d8be;
+  }
+
+  .btn-lost {
+    background: @danger-bg;
+    color: @danger;
+    border-color: #f0bcbc;
+  }
+}
+
+// ── Result ───────────────────────────────────────────────────────
+.result-won,
+.result-lost {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.result-icon {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.result-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: @text;
+}
+
+.result-won .result-icon { color: @success; }
+.result-lost .result-icon { color: @danger; }
+
+.penalty-box {
+  background: @danger-bg;
+  border: 1px solid #f0bcbc;
+  border-radius: @radius-sm;
+  padding: 12px 16px;
+}
+
+.penalty-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @danger;
+  margin-bottom: 6px;
+}
+
+.penalty-text {
+  font-size: 13px;
+  color: @text;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.retry-hint {
+  font-size: 13px;
+  color: @text-muted;
+}

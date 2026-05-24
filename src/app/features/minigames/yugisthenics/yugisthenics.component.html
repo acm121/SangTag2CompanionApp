@@ -1,0 +1,116 @@
+<div class="yg-screen">
+
+  <header class="yg-header">
+    <button class="back-btn" (click)="goBack()">&larr; Back</button>
+    <span class="yg-label">Minigame</span>
+  </header>
+
+  @if (challenge()) {
+
+    <!-- ── Phase: Rules ─────────────────────────────────────────── -->
+    @if (phase() === 'rules') {
+      <div class="yg-card">
+        <h1 class="yg-title">{{ challenge()!.title }}</h1>
+        <p class="yg-description">{{ challenge()!.description }}</p>
+
+        @if (challenge()!.activationCondition) {
+          <div class="activation-banner">
+            <p class="activation-label">&#9888; Activation condition</p>
+            <p class="activation-text">{{ challenge()!.activationCondition }}</p>
+          </div>
+        }
+
+        <div class="rules-block">
+          <p class="rules-heading">How it works</p>
+          <ul class="rules-list">
+            <li>Tap <strong>+</strong> for every action: phase changes, card activations, special summons, attacks, and effect activations.</li>
+            <li>When your turn ends, press <strong>Turn Done</strong> to see your push-up count.</li>
+            <li>Do that many push-ups in one go. Tap <strong>Done! ✓</strong> when you finish them all.</li>
+            <li>If you can't complete them, press <strong>I Failed</strong> — challenge fails.</li>
+          </ul>
+        </div>
+
+        <button class="btn btn-primary btn-block" (click)="startCounting()">
+          Start Counting
+        </button>
+      </div>
+    }
+
+    <!-- ── Phase: Counting ─────────────────────────────────────── -->
+    @if (phase() === 'counting') {
+      <div class="yg-card yg-card--center">
+        <p class="phase-hint">Tap + for every action</p>
+
+        <div class="counter-display">
+          <span class="counter-number">{{ actionCount() }}</span>
+          <span class="counter-unit">actions</span>
+        </div>
+
+        <div class="counter-btns">
+          <button class="btn-undo" (click)="undoAction()" [disabled]="actionCount() === 0">&#8722;</button>
+          <button class="btn-add" (click)="addAction()">+</button>
+        </div>
+
+        <button class="btn btn-primary btn-block" (click)="turnDone()">
+          Turn Done &rarr;
+        </button>
+      </div>
+    }
+
+    <!-- ── Phase: Push-ups ─────────────────────────────────────── -->
+    @if (phase() === 'pushup') {
+      <div class="yg-card yg-card--center">
+        <p class="phase-hint">Time to pay up!</p>
+
+        <div class="pushup-display">
+          <span class="pushup-number">{{ pushupTarget() }}</span>
+          <span class="pushup-unit">push-ups</span>
+        </div>
+
+        <div class="outcome-btns">
+          <button class="btn-lost" (click)="onLost()">
+            I Failed
+            <small>Challenge fails</small>
+          </button>
+          <button class="btn-won" (click)="onWon()">
+            Done! &#10003;
+            <small>Challenge complete</small>
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- ── Phase: Result ──────────────────────────────────────── -->
+    @if (phase() === 'result') {
+      <div class="yg-card">
+
+        @if (won()) {
+          <div class="result-won">
+            <p class="result-icon">&#10003;</p>
+            <h2 class="result-title">Challenge Complete!</h2>
+            <div class="prize-box">
+              <p class="prize-text">Take 1 Prize Card from your side to your hand!</p>
+            </div>
+          </div>
+        } @else {
+          <div class="result-lost">
+            <p class="result-icon">&#10007;</p>
+            <h2 class="result-title">Challenge Failed!</h2>
+            @if (challenge()!.penalty) {
+              <div class="penalty-box">
+                <p class="penalty-label">Penalty</p>
+                <p class="penalty-text">{{ challenge()!.penalty }}</p>
+              </div>
+            }
+            <p class="retry-hint">You may retry this challenge next turn.</p>
+          </div>
+        }
+
+        <button class="btn btn-primary btn-block" (click)="finish()">
+          Back to Dashboard
+        </button>
+      </div>
+    }
+
+  }
+</div>

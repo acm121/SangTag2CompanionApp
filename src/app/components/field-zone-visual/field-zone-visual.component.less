@@ -1,0 +1,114 @@
+@active-bg:    #d1fae5;
+@active-border:#16a34a;
+@active-text:  #15803d;
+@lava-bg:      #3b0a0a;
+@lava-border:  #7f1d1d;
+@extra-bg:     #bbf7d0;
+@extra-border: #15803d;
+
+:host {
+  display: block;
+}
+
+.field-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+// ── Grid ─────────────────────────────────────────────────────────────────────
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 4px;
+}
+
+// ── Base zone cell ────────────────────────────────────────────────────────────
+.zone {
+  aspect-ratio: 1 / 1;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid transparent;
+
+  // Allowed zone
+  &--active {
+    background: @active-bg;
+    border-color: @active-border;
+  }
+
+  // Extra Monster Zone — same green family, slightly taller feel via stronger border
+  &--extra {
+    background: @extra-bg;
+    border-color: @extra-border;
+    border-width: 2px;
+  }
+
+  // Lava zone
+  &--lava {
+    background: @lava-bg;
+    border-color: @lava-border;
+    // Subtle inner glow for the "hot" feel
+    box-shadow: inset 0 0 8px rgba(239, 68, 68, 0.35);
+  }
+
+  // Empty placeholder (keeps grid structure for EMZ row gaps)
+  &--empty {
+    background: transparent;
+    border-color: transparent;
+    pointer-events: none;
+  }
+}
+
+// ── Zone labels ───────────────────────────────────────────────────────────────
+.zone-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: @active-text;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.zone-flame {
+  font-size: 16px;
+  line-height: 1;
+  // slight animation to feel alive
+  animation: flicker 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  0%   { transform: scale(1.0);   opacity: 0.9; }
+  50%  { transform: scale(1.08);  opacity: 1.0; }
+  100% { transform: scale(0.96);  opacity: 0.85; }
+}
+
+// ── Legend ────────────────────────────────────────────────────────────────────
+.field-legend {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.legend-item {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+
+  &--active {
+    background: @active-bg;
+    color: @active-text;
+    border: 1px solid @active-border;
+  }
+
+  &--lava {
+    background: @lava-bg;
+    color: #fca5a5;
+    border: 1px solid @lava-border;
+  }
+}

@@ -1,0 +1,42 @@
+<div class="overlay" (click)="onClose()">
+  <div class="detail-modal" (click)="$event.stopPropagation()">
+    <div class="detail-header">
+      <h2 class="detail-title">{{ challenge().title }}</h2>
+      <button class="close-btn" (click)="onClose()" aria-label="Close">&times;</button>
+    </div>
+
+    @if (challenge().type === 'minigame') {
+      <span class="type-badge">Minigame</span>
+    }
+
+    <p class="detail-description">{{ challenge().description }}</p>
+
+    @if (challenge().fieldVisualKey) {
+      <app-field-zone-visual [visualKey]="challenge().fieldVisualKey!" class="field-visual-block" />
+    }
+
+    @if (challenge().activationCondition) {
+      <div class="activation-box">
+        <p class="activation-label">&#9888; Activation condition</p>
+        <p class="activation-text">{{ challenge().activationCondition }}</p>
+      </div>
+    }
+
+    @if (justCompleted() || challenge().completed) {
+      <div class="prize-box">
+        <p class="prize-text">Take 1 Prize Card from your side to your hand!</p>
+      </div>
+      <button class="btn btn-primary btn-block" (click)="onClose()">Close</button>
+
+    } @else if (challenge().type === 'minigame') {
+      <button class="btn btn-primary btn-block" (click)="onStartMinigame()">
+        Start Minigame &rarr;
+      </button>
+
+    } @else {
+      <button class="btn btn-primary btn-block" (click)="onMarkComplete()">
+        Mark as Completed
+      </button>
+    }
+  </div>
+</div>

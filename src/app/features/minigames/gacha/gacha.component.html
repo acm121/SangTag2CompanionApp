@@ -1,0 +1,138 @@
+<div class="gacha-screen">
+
+  <!-- ══ RULES ══════════════════════════════════════════════════════════════ -->
+  @if (phase() === 'rules') {
+    <header class="g-header">
+      <button class="back-btn" (click)="goBack()">&larr; Back</button>
+      <span class="phase-tag">Minigame</span>
+    </header>
+
+    <div class="rules-body">
+      <p class="rules-title">Everything is Gacha</p>
+
+      @if (challenge()?.activationCondition) {
+        <div class="activation-box">
+          <span class="activation-label">Activation</span>
+          <span class="activation-text">{{ challenge()!.activationCondition }}</span>
+        </div>
+      }
+
+      <div class="rules-steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <p class="step-text">Zahle <strong>{{ lpCost }} LP</strong> um eine zufällige Aktion freizuschalten. Rolle so oft du willst.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <p class="step-text">Alles was <strong>nicht</strong> freigeschaltet wurde, ist für diese Challenge verboten.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <p class="step-text">Starte das Duell in deinem eigenen Zug. Überlebe <strong>2 gegnerische Züge</strong> — dann komm zurück und bestätige.</p>
+        </div>
+      </div>
+
+      <button class="btn-primary" (click)="startGacha()">Zum Gacha &rarr;</button>
+    </div>
+  }
+
+  <!-- ══ GACHA ══════════════════════════════════════════════════════════════ -->
+  @if (phase() === 'gacha') {
+    <header class="g-header g-header--dark">
+      <button class="back-btn back-btn--dark" (click)="goBack()">&larr; Back</button>
+      <span class="lp-badge">{{ lpCost }} LP / Roll</span>
+    </header>
+
+    <div class="gacha-body">
+
+      <!-- Action grid -->
+      <div class="action-grid">
+        @for (action of actions; track action.id; let i = $index) {
+          <div class="action-card"
+               [class.action-card--unlocked]="isUnlocked(action.id)"
+               [class.action-card--scanning]="highlightIdx() === i"
+               [class.action-card--winner]="winnerIdx() === i && !isScanning()">
+            <span class="action-icon">{{ action.icon }}</span>
+            <span class="action-label">{{ action.label }}</span>
+            @if (isUnlocked(action.id)) {
+              <span class="status-badge status-badge--ok">✓</span>
+            } @else {
+              <span class="status-badge status-badge--lock">🔒</span>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Roll button -->
+      @if (allUnlocked()) {
+        <div class="all-unlocked-msg">🎊 Alle Aktionen freigeschaltet!</div>
+      } @else {
+        <button class="btn-roll" [disabled]="!canRoll()" (click)="roll()">
+          @if (isScanning()) { Läuft… } @else { 🎲&nbsp;&nbsp;Rollen ({{ lpCost }} LP) }
+        </button>
+      }
+
+      <p class="unlock-count">{{ unlockedIds().size }} / {{ actions.length }} Aktionen freigeschaltet</p>
+
+      <button class="btn-start" (click)="startPlaying()">Mit diesen Aktionen spielen &rarr;</button>
+
+    </div>
+  }
+
+  <!-- ══ PLAYING ════════════════════════════════════════════════════════════ -->
+  @if (phase() === 'playing') {
+    <header class="g-header g-header--dark">
+      <button class="back-btn back-btn--dark" (click)="goBack()">&larr; Back</button>
+      <span class="dark-label">Everything is Gacha — läuft</span>
+    </header>
+
+    <div class="playing-body">
+
+      <!-- Reminder banner -->
+      <div class="reminder-banner">
+        <span class="reminder-icon">⏳</span>
+        <p class="reminder-text">Spiele mit den freigeschalteten Aktionen.<br>Überlebe <strong>2 gegnerische Züge</strong> — dann hier zurückkommen.</p>
+      </div>
+
+      <!-- Action reference list -->
+      <div class="action-list">
+        @for (action of actions; track action.id) {
+          <div class="action-row" [class.action-row--locked]="!isUnlocked(action.id)">
+            <span class="row-icon">{{ action.icon }}</span>
+            <span class="row-label">{{ action.label }}</span>
+            @if (isUnlocked(action.id)) {
+              <span class="row-status row-status--ok">✓</span>
+            } @else {
+              <span class="row-status row-status--no">✗</span>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Final confirmation -->
+      <div class="confirm-section">
+        <p class="confirm-label">Beide Gegnerzüge überlebt?</p>
+        <div class="outcome-btns">
+          <button class="btn-fail"    (click)="failChallenge()">✗&nbsp;&nbsp;Nicht überlebt</button>
+          <button class="btn-survive" (click)="succeed()">✓&nbsp;&nbsp;Ja, geschafft!</button>
+        </div>
+      </div>
+
+    </div>
+  }
+
+  <!-- ══ RESULT ═════════════════════════════════════════════════════════════ -->
+  @if (phase() === 'result') {
+    <div class="result-screen" [class.result-screen--win]="won()" [class.result-screen--lose]="!won()">
+      <div class="result-body">
+        <p class="result-icon">{{ won() ? '🎉' : '💀' }}</p>
+        <p class="result-title">{{ won() ? 'Challenge bestanden!' : 'Challenge gefailed' }}</p>
+        @if (!won() && challenge()?.penalty) {
+          <p class="result-penalty">{{ challenge()!.penalty }}</p>
+        }
+        <button class="btn-finish" (click)="finish()">Zurück zum Dashboard</button>
+      </div>
+    </div>
+  }
+
+</div>

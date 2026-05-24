@@ -1,0 +1,105 @@
+<div class="ftf-screen">
+
+  <header class="ftf-header">
+    <button class="back-btn" (click)="goBack()">&larr; Back</button>
+    <span class="ftf-label">Minigame</span>
+  </header>
+
+  @if (challenge()) {
+
+    <!-- ── Phase: Rules ─────────────────────────────────────────── -->
+    @if (phase() === 'rules') {
+      <div class="ftf-card">
+        <h1 class="ftf-title">{{ challenge()!.title }}</h1>
+        <p class="ftf-description">{{ challenge()!.description }}</p>
+
+        @if (challenge()!.activationCondition) {
+          <div class="activation-banner">
+            <p class="activation-label">&#9888; Activation condition</p>
+            <p class="activation-text">{{ challenge()!.activationCondition }}</p>
+          </div>
+        }
+
+        <div class="rules-block">
+          <p class="rules-heading">How it works</p>
+          <ul class="rules-list">
+            <li>Both players grab fish food and head to the pond.</li>
+            <li>Stand on <strong>opposite sides</strong> of the pond.</li>
+            <li>Press <strong>Start</strong> — you have <strong>1 minute</strong> to attract as many fish as possible.</li>
+            <li>Count your fish verbally. After the timer, the player with more fish wins.</li>
+          </ul>
+        </div>
+
+        <button class="btn btn-primary btn-block" (click)="startTimer()">
+          Start &mdash; 1:00
+        </button>
+      </div>
+    }
+
+    <!-- ── Phase: Timer ────────────────────────────────────────── -->
+    @if (phase() === 'timer') {
+      <div class="ftf-card ftf-card--center">
+        <p class="phase-hint">Feed those fish!</p>
+
+        <div class="timer-display">
+          <span class="timer-number" [class.timer-low]="isLow()">{{ timerDisplay() }}</span>
+        </div>
+
+        <div class="timer-bar-track">
+          <div class="timer-bar-fill" [style.width]="progress() + '%'" [class.timer-bar-low]="isLow()"></div>
+        </div>
+      </div>
+    }
+
+    <!-- ── Phase: Outcome ─────────────────────────────────────── -->
+    @if (phase() === 'outcome') {
+      <div class="ftf-card ftf-card--center">
+        <p class="phase-hint">Count your fish — who fed more?</p>
+
+        <div class="outcome-btns">
+          <button class="btn-lost" (click)="onLost()">
+            Opponent wins
+            <small>Challenge fails</small>
+          </button>
+          <button class="btn-won" (click)="onWon()">
+            I fed more! &#127031;
+            <small>Challenge complete</small>
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- ── Phase: Result ──────────────────────────────────────── -->
+    @if (phase() === 'result') {
+      <div class="ftf-card">
+
+        @if (won()) {
+          <div class="result-won">
+            <p class="result-icon">&#127031;</p>
+            <h2 class="result-title">Challenge Complete!</h2>
+            <div class="prize-box">
+              <p class="prize-text">Take 1 Prize Card from your side to your hand!</p>
+            </div>
+          </div>
+        } @else {
+          <div class="result-lost">
+            <p class="result-icon">&#10007;</p>
+            <h2 class="result-title">Challenge Failed!</h2>
+            @if (challenge()!.penalty) {
+              <div class="penalty-box">
+                <p class="penalty-label">Penalty</p>
+                <p class="penalty-text">{{ challenge()!.penalty }}</p>
+              </div>
+            }
+            <p class="retry-hint">You may retry this challenge next turn.</p>
+          </div>
+        }
+
+        <button class="btn btn-primary btn-block" (click)="finish()">
+          Back to Dashboard
+        </button>
+      </div>
+    }
+
+  }
+</div>

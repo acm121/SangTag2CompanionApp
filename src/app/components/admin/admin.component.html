@@ -1,0 +1,157 @@
+<div class="admin-shell">
+
+  <!-- ══ TOP BAR ══════════════════════════════════════════════════════════════ -->
+  <header class="admin-topbar">
+    <button class="topbar-back" (click)="goBack()">&larr; Back</button>
+    <span class="topbar-title">Admin-Bereich</span>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost-sm" (click)="showHistory.set(!showHistory())">
+        {{ showHistory() ? 'History ausblenden' : 'History anzeigen' }}
+      </button>
+      <button class="btn btn-ghost-sm btn-danger" (click)="clearHistory()">History löschen</button>
+      <button class="btn btn-ghost-sm btn-danger" (click)="resetAll()">Reset</button>
+    </div>
+  </header>
+
+  <!-- ══ MAIN GRID ════════════════════════════════════════════════════════════ -->
+  <div class="admin-grid">
+
+    <!-- ── LEFT: Player inputs ──────────────────────────────────────────────── -->
+    <section class="panel panel-players">
+      <h2 class="panel-title">Spieler</h2>
+
+      <div class="player-table">
+        <div class="player-table-head">
+          <span>#</span>
+          <span>Name</span>
+          <span>Level</span>
+          <span>Challenges</span>
+          <span>Score</span>
+        </div>
+
+        @for (p of players; track p.id; let i = $index) {
+          <div class="player-row">
+            <span class="row-num">{{ i + 1 }}</span>
+
+            <input
+              class="input-name"
+              type="text"
+              placeholder="Name…"
+              [(ngModel)]="p.name"
+              (ngModelChange)="onPlayerChange()"
+            />
+
+            <select
+              class="input-select"
+              [(ngModel)]="p.level"
+              (ngModelChange)="onPlayerChange()"
+            >
+              @for (lvl of levelOptions; track lvl) {
+                <option [value]="lvl">{{ lvl }}</option>
+              }
+            </select>
+
+            <select
+              class="input-select"
+              [(ngModel)]="p.completed"
+              (ngModelChange)="onPlayerChange()"
+            >
+              @for (n of completedOptions; track n) {
+                <option [value]="n">{{ n }}</option>
+              }
+            </select>
+
+            <span class="row-score">{{ p.name.trim() ? (p.level - 1) * 6 + p.completed : '—' }}</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- ── MIDDLE: Leaderboard ──────────────────────────────────────────────── -->
+    <section class="panel panel-leaderboard">
+      <h2 class="panel-title">Leaderboard</h2>
+
+      @if (leaderboard().length === 0) {
+        <p class="empty-hint">Noch keine Spieler eingetragen.</p>
+      } @else {
+        <div class="lb-table">
+          <div class="lb-head">
+            <span>Platz</span>
+            <span>Name</span>
+            <span>Lvl</span>
+            <span>Chall.</span>
+            <span>Score</span>
+          </div>
+          @for (p of leaderboard(); track p.id) {
+            <div class="lb-row" [class.lb-row--top]="p.rank === 1">
+              <span class="lb-rank">{{ p.rank }}</span>
+              <span class="lb-name">{{ p.name }}</span>
+              <span class="lb-val">{{ p.level }}</span>
+              <span class="lb-val">{{ p.completed }}</span>
+              <span class="lb-score">{{ p.score }}</span>
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+    <!-- ── RIGHT: Pairings + History ───────────────────────────────────────── -->
+    <section class="panel panel-pairings">
+      <h2 class="panel-title">Pairings</h2>
+
+      <div class="pairing-controls">
+        <button
+          class="btn btn-primary"
+          [disabled]="!canGenerate()"
+          (click)="generatePairings()"
+        >
+          Runde generieren
+        </button>
+        <button
+          class="btn btn-confirm"
+          [disabled]="!canConfirm()"
+          (click)="confirmRound()"
+        >
+          Runde bestätigen
+        </button>
+      </div>
+
+      <!-- Pending matches -->
+      @if (pendingMatches(); as matches) {
+        <div class="matches-block">
+          <p class="matches-label">Vorschlag — Runde {{ rounds().length + 1 }}</p>
+          @for (m of matches; track $index; let mi = $index) {
+            <div class="match-card" [class.match-card--threeway]="m.playerIds.length === 3">
+              <span class="match-type">{{ m.playerIds.length === 3 ? '3er' : '1v1' }}</span>
+              <span class="match-players">{{ matchLabel(m.playerIds, ' vs ') }}</span>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="empty-hint">
+          @if (canGenerate()) { Klicke „Runde generieren" um Pairings zu erstellen. }
+          @else { Mindestens 4 Spieler mit Namen eingeben. }
+        </p>
+      }
+
+      <!-- History -->
+      @if (showHistory() && rounds().length > 0) {
+        <div class="history-block">
+          <p class="history-label">History ({{ rounds().length }} Runden)</p>
+          @for (round of rounds(); track $index; let ri = $index) {
+            <div class="history-round">
+              <span class="history-round-num">R{{ ri + 1 }}</span>
+              <div class="history-matches">
+                @for (m of round.matches; track $index) {
+                  <span class="history-match">{{ matchLabel(m.playerIds, ' / ') }}</span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+  </div><!-- /admin-grid -->
+
+</div>

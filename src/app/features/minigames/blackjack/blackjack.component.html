@@ -1,0 +1,130 @@
+<div class="bj-screen">
+
+  <header class="bj-header">
+    <button class="back-btn" (click)="goBack()">&larr; Back</button>
+    <span class="bj-label">Minigame</span>
+  </header>
+
+  @if (challenge()) {
+
+    <!-- ── Phase: Rules ─────────────────────────────────────────── -->
+    @if (phase() === 'rules') {
+      <div class="bj-card">
+        <h1 class="bj-title">{{ challenge()!.title }}</h1>
+        <p class="bj-description">{{ challenge()!.description }}</p>
+
+        @if (challenge()!.activationCondition) {
+          <div class="activation-banner">
+            <p class="activation-label">Activation condition</p>
+            <p class="activation-text">{{ challenge()!.activationCondition }}</p>
+          </div>
+        }
+
+        <div class="rules-block">
+          <p class="rules-heading">How it works</p>
+          <ul class="rules-list">
+            <li>Sum up the <strong>Levels, Ranks, and Link Ratings</strong> of all monsters you currently control.</li>
+            <li>Your total must be <strong>21 or less</strong>.</li>
+            <li>You may only activate this challenge during your <strong>End Phase</strong>.</li>
+            <li>Your opponent then draws from a real poker deck and tries to <strong>beat your total</strong> without going over 21.</li>
+            <li>Card values: <strong>Ace = 1 or 11 &nbsp;·&nbsp; Face cards = 10 &nbsp;·&nbsp; Others = face value</strong>.</li>
+            <li>If the opponent busts (goes over 21), <strong>you win</strong>.</li>
+          </ul>
+        </div>
+
+        <button class="btn btn-primary btn-block" (click)="goToSetup()">
+          I understand &mdash; Let&apos;s Play
+        </button>
+      </div>
+    }
+
+    <!-- ── Phase: Setup ─────────────────────────────────────────── -->
+    @if (phase() === 'setup') {
+      <div class="bj-card">
+
+        @if (challenge()!.activationCondition) {
+          <div class="activation-banner activation-banner--prominent">
+            <p class="activation-label">&#9888; Activation condition</p>
+            <p class="activation-text">{{ challenge()!.activationCondition }}</p>
+          </div>
+        }
+
+        <h2 class="bj-title">Your monster total</h2>
+        <p class="setup-sub">Sum of all Levels, Ranks, and Link Ratings on your field.</p>
+
+        <div class="stepper">
+          <button class="stepper-btn" (click)="decrement()" [disabled]="playerTotal() <= 1">&minus;</button>
+          <span class="stepper-value">{{ playerTotal() }}</span>
+          <button class="stepper-btn" (click)="increment()" [disabled]="playerTotal() >= 21">+</button>
+        </div>
+
+        <button
+          class="btn btn-primary btn-block"
+          [disabled]="!canActivate()"
+          (click)="activate()"
+        >
+          Activate Challenge
+        </button>
+      </div>
+    }
+
+    <!-- ── Phase: Opponent ──────────────────────────────────────── -->
+    @if (phase() === 'opponent') {
+      <div class="bj-card">
+        <div class="player-total-display">
+          <span class="total-label">Your total</span>
+          <span class="total-value">{{ playerTotal() }}</span>
+        </div>
+
+        <p class="opponent-instruction">
+          Pass the poker deck to your opponent.<br>
+          They must beat <strong>{{ playerTotal() }}</strong> without going over 21.
+        </p>
+
+        <div class="outcome-btns">
+          <button class="btn btn-won" (click)="onWon()">
+            I Won!<br>
+            <small>Opponent busted or scored lower</small>
+          </button>
+          <button class="btn btn-lost" (click)="onLost()">
+            Opponent Won<br>
+            <small>They beat or matched my total</small>
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- ── Phase: Result ────────────────────────────────────────── -->
+    @if (phase() === 'result') {
+      <div class="bj-card">
+
+        @if (won()) {
+          <div class="result-won">
+            <p class="result-icon">&#10003;</p>
+            <h2 class="result-title">Challenge Complete!</h2>
+            <div class="prize-box">
+              <p class="prize-text">Take 1 Prize Card from your side to your hand!</p>
+            </div>
+          </div>
+        } @else {
+          <div class="result-lost">
+            <p class="result-icon">&#10007;</p>
+            <h2 class="result-title">Challenge Failed</h2>
+            @if (challenge()!.penalty) {
+              <div class="penalty-box">
+                <p class="penalty-label">Penalty</p>
+                <p class="penalty-text">{{ challenge()!.penalty }}</p>
+              </div>
+            }
+            <p class="retry-hint">You may retry this challenge next turn.</p>
+          </div>
+        }
+
+        <button class="btn btn-primary btn-block" (click)="finish()">
+          Back to Dashboard
+        </button>
+      </div>
+    }
+
+  }
+</div>

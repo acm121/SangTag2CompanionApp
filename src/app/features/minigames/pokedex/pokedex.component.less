@@ -1,0 +1,472 @@
+@bg:         #f7f6f3;
+@surface:    #ffffff;
+@border:     #e0ddd8;
+@text:       #1a1917;
+@text-muted: #706e6b;
+@accent:     #b89a3a;
+@success:    #2e7d52;
+@success-bg: #edf7f1;
+@danger:     #b83232;
+@danger-bg:  #fdf0f0;
+@p1-color:   #2563eb;
+@p1-bg:      #eff6ff;
+@p2-color:   #7c3aed;
+@p2-bg:      #f5f3ff;
+@play-bg:    #0f172a;
+@radius:     8px;
+@radius-sm:  4px;
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: @bg;
+}
+
+.pd-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+// ── Header ──────────────────────────────────────────────────────────────────
+.pd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: @surface;
+  border-bottom: 1px solid @border;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: @text;
+  cursor: pointer;
+  padding: 4px 0;
+  font-family: inherit;
+}
+
+.pd-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: @text-muted;
+}
+
+// ── Card ────────────────────────────────────────────────────────────────────
+.pd-card {
+  flex: 1;
+  padding: 24px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pd-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: @text;
+}
+
+.pd-description {
+  font-size: 14px;
+  color: @text-muted;
+  line-height: 1.6;
+}
+
+// ── Rules block ─────────────────────────────────────────────────────────────
+.rules-block {
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: @radius;
+  padding: 16px;
+}
+
+.rules-heading {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @text-muted;
+  margin-bottom: 12px;
+}
+
+.rules-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  li {
+    font-size: 13px;
+    color: @text;
+    line-height: 1.5;
+    padding-left: 16px;
+    position: relative;
+
+    &::before {
+      content: '·';
+      position: absolute;
+      left: 4px;
+      color: @text-muted;
+    }
+  }
+}
+
+.error-box {
+  background: @danger-bg;
+  border: 1px solid #f0bcbc;
+  border-radius: @radius;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: @danger;
+  line-height: 1.5;
+}
+
+// ── Loading ─────────────────────────────────────────────────────────────────
+.pd-loading {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid @border;
+  border-top-color: @accent;
+  border-radius: 50%;
+  animation: spin 0.85s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: @text;
+}
+
+.loading-sub {
+  font-size: 13px;
+  color: @text-muted;
+}
+
+// ── Player badge (cards) ────────────────────────────────────────────────────
+.player-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  align-self: flex-start;
+
+  &--p1 { background: @p1-bg; color: @p1-color; }
+  &--p2 { background: @p2-bg; color: @p2-color; }
+}
+
+.round-preview {
+  font-size: 14px;
+  color: @text-muted;
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: @radius;
+  padding: 12px 14px;
+}
+
+// ── Play layout (dark full-screen) ──────────────────────────────────────────
+.play-layout {
+  height: 100vh;
+  background: @play-bg;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.play-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+// ── Player tag (play screen) ────────────────────────────────────────────────
+.player-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+
+  &--p1 { background: @p1-bg; color: @p1-color; }
+  &--p2 { background: @p2-bg; color: @p2-color; }
+}
+
+.round-tag {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.06em;
+}
+
+// ── Pokémon display ─────────────────────────────────────────────────────────
+.pokemon-display {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+  gap: 10px;
+  min-height: 0; // allow flex shrink
+}
+
+.pokemon-img {
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+  filter: drop-shadow(0 6px 20px rgba(255, 255, 255, 0.08));
+  flex-shrink: 0;
+}
+
+.pokemon-name {
+  font-size: 34px;
+  font-weight: 900;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.dex-num {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.1em;
+}
+
+// ── Timer bar ───────────────────────────────────────────────────────────────
+.timer-bar {
+  flex-shrink: 0;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stopwatch {
+  font-size: 56px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, 'Cascadia Code', 'SF Mono', monospace;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+// ── Found button ─────────────────────────────────────────────────────────────
+.play-footer {
+  flex-shrink: 0;
+  padding: 16px;
+}
+
+.btn-found {
+  display: block;
+  width: 100%;
+  padding: 20px;
+  background: @success;
+  color: #ffffff;
+  border: none;
+  border-radius: @radius;
+  font-size: 18px;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(46, 125, 82, 0.35);
+  transition: transform 0.08s, box-shadow 0.08s;
+
+  &:active {
+    transform: scale(0.97);
+    box-shadow: 0 1px 6px rgba(46, 125, 82, 0.2);
+  }
+}
+
+// ── P1 Done / total box ──────────────────────────────────────────────────────
+.total-box {
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: @radius;
+  padding: 18px 16px;
+  text-align: center;
+}
+
+.total-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @text-muted;
+  margin-bottom: 8px;
+}
+
+.total-time {
+  font-size: 40px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, 'Cascadia Code', 'SF Mono', monospace;
+  color: @text;
+}
+
+.round-list {
+  list-style: none;
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: @radius;
+  overflow: hidden;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    border-bottom: 1px solid @border;
+    &:last-child { border-bottom: none; }
+  }
+}
+
+.rl-round {
+  font-size: 13px;
+  color: @text-muted;
+}
+
+.rl-time {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, 'Cascadia Code', 'SF Mono', monospace;
+  color: @text;
+}
+
+// ── Result ───────────────────────────────────────────────────────────────────
+.result-won,
+.result-lost {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.result-icon {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.result-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: @text;
+}
+
+.result-won .result-icon { color: @success; }
+.result-lost .result-icon { color: @danger; }
+
+.prize-box {
+  background: @success-bg;
+  border: 1px solid #a8d8be;
+  border-radius: @radius-sm;
+  padding: 12px 16px;
+}
+
+.prize-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: @success;
+  margin: 0;
+}
+
+.penalty-box {
+  background: @danger-bg;
+  border: 1px solid #f0bcbc;
+  border-radius: @radius-sm;
+  padding: 12px 16px;
+}
+
+.penalty-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @danger;
+  margin-bottom: 6px;
+}
+
+.penalty-text {
+  font-size: 13px;
+  color: @text;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+// ── Times comparison ─────────────────────────────────────────────────────────
+.times-compare {
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: @radius;
+  overflow: hidden;
+}
+
+.time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid @border;
+
+  &:last-child { border-bottom: none; }
+
+  &--winner {
+    background: @success-bg;
+
+    .tr-player { color: @success; font-weight: 700; }
+    .tr-time   { color: @success; }
+  }
+}
+
+.tr-player {
+  font-size: 14px;
+  font-weight: 600;
+  color: @text;
+}
+
+.tr-time {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, 'Cascadia Code', 'SF Mono', monospace;
+  color: @text;
+}
+
+.retry-hint {
+  font-size: 13px;
+  color: @text-muted;
+}

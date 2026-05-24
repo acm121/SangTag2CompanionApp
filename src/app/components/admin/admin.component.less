@@ -1,0 +1,367 @@
+@bg:          #f7f6f3;
+@surface:     #ffffff;
+@border:      #e0ddd8;
+@text:        #1a1917;
+@text-muted:  #706e6b;
+@text-faint:  #a8a39e;
+@radius:      6px;
+@green:       #16a34a;
+@red:         #dc2626;
+@gold:        #b45309;
+
+// ── Shell ─────────────────────────────────────────────────────────────────────
+:host { display: block; min-height: 100vh; background: @bg; }
+
+.admin-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+// ── Top bar ───────────────────────────────────────────────────────────────────
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  background: @surface;
+  border-bottom: 1px solid @border;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar-back {
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: @text-muted;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  flex-shrink: 0;
+  &:hover { color: @text; }
+}
+
+.topbar-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: @text;
+  flex: 1;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+// ── Button base ───────────────────────────────────────────────────────────────
+.btn {
+  padding: 8px 16px;
+  border-radius: @radius;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  line-height: 1.4;
+
+  &[disabled] {
+    opacity: 0.38;
+    cursor: default;
+  }
+}
+
+.btn-primary {
+  background: @text;
+  color: #fff;
+  &:not([disabled]):active { opacity: 0.85; }
+}
+
+.btn-confirm {
+  background: @green;
+  color: #fff;
+  &:not([disabled]):active { opacity: 0.85; }
+}
+
+.btn-ghost-sm {
+  background: transparent;
+  border: 1px solid @border;
+  color: @text-muted;
+  padding: 5px 12px;
+  font-size: 12px;
+  &:hover { border-color: #c0bbb5; color: @text; }
+}
+
+.btn-danger {
+  color: @red;
+  &:hover { border-color: @red; }
+}
+
+// ── Main grid (3 columns) ─────────────────────────────────────────────────────
+.admin-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(340px, 1fr) minmax(260px, 0.8fr) minmax(280px, 0.9fr);
+  gap: 0;
+  align-items: start;
+  padding: 24px;
+  gap: 20px;
+}
+
+// ── Panel ─────────────────────────────────────────────────────────────────────
+.panel {
+  background: @surface;
+  border: 1px solid @border;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.panel-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: @text-muted;
+  margin-bottom: 16px;
+}
+
+.empty-hint {
+  font-size: 13px;
+  color: @text-faint;
+  margin: 8px 0;
+}
+
+// ── Player table ──────────────────────────────────────────────────────────────
+.player-table {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.player-table-head,
+.player-row {
+  display: grid;
+  grid-template-columns: 24px 1fr 72px 80px 48px;
+  gap: 8px;
+  align-items: center;
+}
+
+.player-table-head {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @text-faint;
+  padding-bottom: 6px;
+  border-bottom: 1px solid @border;
+  margin-bottom: 2px;
+}
+
+.row-num {
+  font-size: 12px;
+  color: @text-faint;
+  text-align: center;
+}
+
+.input-name {
+  padding: 6px 8px;
+  border: 1px solid @border;
+  border-radius: @radius;
+  font-size: 13px;
+  font-family: inherit;
+  color: @text;
+  background: @bg;
+  width: 100%;
+  box-sizing: border-box;
+  &:focus { outline: none; border-color: #a8a39e; }
+}
+
+.input-select {
+  padding: 6px 4px;
+  border: 1px solid @border;
+  border-radius: @radius;
+  font-size: 13px;
+  font-family: inherit;
+  color: @text;
+  background: @bg;
+  width: 100%;
+  cursor: pointer;
+  &:focus { outline: none; border-color: #a8a39e; }
+}
+
+.row-score {
+  font-size: 13px;
+  font-weight: 700;
+  color: @text;
+  text-align: center;
+}
+
+// ── Leaderboard ───────────────────────────────────────────────────────────────
+.lb-table {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lb-head,
+.lb-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 36px 44px 44px;
+  gap: 6px;
+  align-items: center;
+}
+
+.lb-head {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @text-faint;
+  padding-bottom: 6px;
+  border-bottom: 1px solid @border;
+  margin-bottom: 2px;
+}
+
+.lb-row {
+  padding: 7px 8px;
+  border-radius: @radius;
+  background: @bg;
+
+  &--top {
+    background: #fefce8;
+    border: 1px solid #fcd34d;
+  }
+}
+
+.lb-rank {
+  font-size: 13px;
+  font-weight: 800;
+  color: @text-muted;
+  text-align: center;
+
+  .lb-row--top & { color: @gold; }
+}
+
+.lb-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: @text;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lb-val {
+  font-size: 12px;
+  color: @text-muted;
+  text-align: center;
+}
+
+.lb-score {
+  font-size: 13px;
+  font-weight: 700;
+  color: @text;
+  text-align: center;
+}
+
+// ── Pairings ──────────────────────────────────────────────────────────────────
+.pairing-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.matches-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.matches-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @text-faint;
+  margin-bottom: 4px;
+}
+
+.match-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: @radius;
+  background: @bg;
+  border: 1px solid @border;
+
+  &--threeway {
+    background: #fefce8;
+    border-color: #fcd34d;
+  }
+}
+
+.match-type {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @text-faint;
+
+  .match-card--threeway & { color: @gold; }
+}
+
+.match-players {
+  font-size: 14px;
+  font-weight: 600;
+  color: @text;
+}
+
+// ── History ───────────────────────────────────────────────────────────────────
+.history-block {
+  border-top: 1px solid @border;
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: @text-faint;
+  margin-bottom: 4px;
+}
+
+.history-round {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.history-round-num {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: @text-faint;
+  width: 24px;
+  padding-top: 1px;
+}
+
+.history-matches {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.history-match {
+  font-size: 12px;
+  color: @text-muted;
+}

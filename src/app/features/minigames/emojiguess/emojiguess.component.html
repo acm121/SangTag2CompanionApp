@@ -1,0 +1,146 @@
+<div class="eg-screen">
+
+  <!-- Header hidden during gameplay to maximise space -->
+  @if (phase() !== 'playing') {
+    <header class="eg-header">
+      <button class="back-btn" (click)="goBack()">&larr; Back</button>
+      <span class="eg-label">Minigame</span>
+    </header>
+  }
+
+  @if (challenge()) {
+
+    <!-- ── Phase: Rules ─────────────────────────────────────────── -->
+    @if (phase() === 'rules') {
+      <div class="eg-card">
+        <h1 class="eg-title">{{ challenge()!.title }}</h1>
+        <p class="eg-description">{{ challenge()!.description }}</p>
+
+        @if (challenge()!.activationCondition) {
+          <div class="activation-banner">
+            <p class="activation-label">&#9888; Activation condition</p>
+            <p class="activation-text">{{ challenge()!.activationCondition }}</p>
+          </div>
+        }
+
+        <div class="rules-block">
+          <p class="rules-heading">How it works</p>
+          <ul class="rules-list">
+            <li>Place the phone <strong>between both players</strong>. The top half is rotated for the player facing you.</li>
+            <li>Emojis appear — hit <strong>BUZZ!</strong> as fast as you can and guess the answer out loud.</li>
+            <li>Press <strong>Reveal / Pass</strong> to show the answer.</li>
+            <li><strong>Correct ✓</strong> → buzzer gets +1 pt. &nbsp; <strong>Wrong ✗</strong> → opponent gets +1 pt.</li>
+            <li>First to <strong>{{ winTarget }} points</strong> wins the challenge!</li>
+          </ul>
+        </div>
+
+        <button class="btn btn-primary btn-block" (click)="startGame()">
+          Let's Go!
+        </button>
+      </div>
+    }
+
+    <!-- ── Phase: Playing ──────────────────────────────────────── -->
+    @if (phase() === 'playing' && currentPuzzle()) {
+      <div class="game-layout">
+
+        <!-- P2 section — rotated 180° so the player facing you can read it -->
+        <div class="player-half player-half--p2">
+          <span class="score-badge">{{ scoreP2() }} pts</span>
+          @if (waitState() === 'waiting') {
+            <button class="buzzer-btn" (click)="buzz('p2')">BUZZ!</button>
+          } @else if (buzzer() === 'p2') {
+            <p class="buzzed-label">Buzzed!</p>
+          } @else {
+            <p class="waiting-hint">Waiting&hellip;</p>
+          }
+        </div>
+
+        <!-- Center — emoji shown for both players + interactive controls -->
+        <div class="puzzle-area">
+
+          <!-- Emoji for P2 — rotated so they can read it from their side -->
+          <p class="emoji-display emoji-display--flipped">{{ currentPuzzle()!.emojis }}</p>
+
+          <!-- Controls -->
+          <div class="puzzle-controls">
+            @if (waitState() === 'waiting') {
+              <p class="score-strip">P2: {{ scoreP2() }} &mdash; P1: {{ scoreP1() }}</p>
+              <button class="btn-skip" (click)="skip()">Skip round</button>
+            }
+
+            @if (waitState() === 'buzzed') {
+              <p class="buzzed-who">
+                {{ buzzer() === 'p1' ? 'P1' : 'P2' }} buzzed!
+              </p>
+              <button class="btn-reveal" (click)="revealOrPass()">
+                Reveal / Pass
+              </button>
+            }
+
+            @if (waitState() === 'revealed') {
+              <div class="answer-reveal">
+                <p class="answer-label">Answer</p>
+                <p class="answer-text">{{ currentPuzzle()!.answer }}</p>
+              </div>
+              <div class="outcome-btns">
+                <button class="btn-wrong" (click)="onWrong()">&#10007; Wrong</button>
+                <button class="btn-correct" (click)="onCorrect()">&#10003; Correct</button>
+              </div>
+            }
+          </div>
+
+          <!-- Emoji for P1 — normal orientation -->
+          <p class="emoji-display">{{ currentPuzzle()!.emojis }}</p>
+
+        </div>
+
+        <!-- P1 section — normal orientation -->
+        <div class="player-half player-half--p1">
+          @if (waitState() === 'waiting') {
+            <button class="buzzer-btn" (click)="buzz('p1')">BUZZ!</button>
+          } @else if (buzzer() === 'p1') {
+            <p class="buzzed-label">Buzzed!</p>
+          } @else {
+            <p class="waiting-hint">Waiting&hellip;</p>
+          }
+          <span class="score-badge">{{ scoreP1() }} pts</span>
+        </div>
+
+      </div>
+    }
+
+    <!-- ── Phase: Result ──────────────────────────────────────── -->
+    @if (phase() === 'result') {
+      <div class="eg-card">
+
+        @if (won()) {
+          <div class="result-won">
+            <p class="result-icon">&#127942;</p>
+            <h2 class="result-title">Challenge Complete!</h2>
+            <div class="prize-box">
+              <p class="prize-text">Take 1 Prize Card from your side to your hand!</p>
+            </div>
+          </div>
+        } @else {
+          <div class="result-lost">
+            <p class="result-icon">&#10007;</p>
+            <h2 class="result-title">Challenge Failed!</h2>
+            @if (challenge()!.penalty) {
+              <div class="penalty-box">
+                <p class="penalty-label">Penalty</p>
+                <p class="penalty-text">{{ challenge()!.penalty }}</p>
+              </div>
+            }
+            <p class="retry-hint">You may retry this challenge next turn.</p>
+          </div>
+        }
+
+        <button class="btn btn-primary btn-block" (click)="finish()">
+          Back to Dashboard
+        </button>
+      </div>
+    }
+
+  }
+</div>

@@ -1,0 +1,24 @@
+<div
+  class="challenge-card"
+  [class.completed]="challenge().completed"
+  [class.selected]="selected()"
+  [class.selectable]="mode() !== 'normal'"
+  [class.disabled]="isDisabled()"
+  (click)="onClick()"
+  role="button"
+  [attr.aria-label]="challenge().title"
+>
+  @if (challenge().type === 'minigame') {
+    <span class="type-badge">MINI</span>
+  }
+
+  <p class="card-title">{{ challenge().title }}</p>
+
+  @if (challenge().completed) {
+    <span class="status-icon completed-icon">&#10003;</span>
+  }
+
+  @if (selected()) {
+    <span class="status-icon selected-icon">&#9679;</span>
+  }
+</div>

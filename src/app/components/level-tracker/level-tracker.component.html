@@ -1,0 +1,18 @@
+<div class="level-tracker">
+  <span class="level-label">Level {{ service.level() }}</span>
+
+  <div class="progress-dots" aria-label="Progress">
+    @for (n of dots; track n) {
+      <span
+        class="dot"
+        [class.filled]="n <= service.completedCount()"
+        [attr.aria-label]="'Challenge ' + n + (n <= service.completedCount() ? ' completed' : '')"
+      ></span>
+    }
+  </div>
+
+  <button class="token-btn" (click)="goToShop($event)" title="Challenge Tokens — öffne den Shop">
+    <span class="token-icon">&#9733;</span>
+    <span class="token-count">{{ service.tokens() }}</span>
+  </button>
+</div>

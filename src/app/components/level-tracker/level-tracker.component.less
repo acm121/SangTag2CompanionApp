@@ -1,0 +1,70 @@
+@text:       #1a1917;
+@text-muted: #706e6b;
+@border:     #e0ddd8;
+
+.level-tracker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.level-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: @text;
+  flex-shrink: 0;
+}
+
+.progress-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: @border;
+  border: 1.5px solid @border;
+  transition: background 0.15s, border-color 0.15s;
+
+  &.filled {
+    background: @text;
+    border-color: @text;
+  }
+}
+
+.token-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  background: #faf3e0;
+  border: 1.5px solid #e5d090;
+  border-radius: 20px;
+  padding: 3px 10px 3px 7px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.1s, border-color 0.1s;
+
+  &:active {
+    background: #f0e4b8;
+    border-color: #c9a83a;
+  }
+}
+
+.token-icon {
+  font-size: 13px;
+  color: #b89a3a;
+  line-height: 1;
+}
+
+.token-count {
+  font-size: 14px;
+  font-weight: 700;
+  color: #7a620a;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}

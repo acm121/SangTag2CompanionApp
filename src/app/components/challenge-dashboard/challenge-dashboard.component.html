@@ -1,0 +1,128 @@
+<div class="dashboard">
+  <header class="dashboard-header" (click)="onHeaderTap($event)">
+    <app-level-tracker />
+  </header>
+
+  <main class="dashboard-main">
+    <div class="challenge-grid">
+      @for (challenge of service.activeChallenges(); track challenge.id) {
+        <app-challenge-card
+          [challenge]="challenge"
+          [mode]="mode()"
+          [selected]="isSelected(challenge.id)"
+          [maxSelectionReached]="maxSelectionReached()"
+          (cardClick)="onCardClick($event)"
+        />
+      }
+    </div>
+  </main>
+
+  <div class="action-bar">
+    @if (mode() === 'normal') {
+      @if (service.mulliganAvailable()) {
+        <button class="btn btn-secondary btn-block" (click)="enterMulliganMode()">
+          Mulligan
+        </button>
+      }
+      <button
+        class="btn btn-primary btn-block"
+        [disabled]="incompleteCount() === 0"
+        (click)="onVictoryClick()"
+      >
+        Duel Win
+      </button>
+    }
+
+    @if (mode() === 'mulligan') {
+      <div class="mode-bar">
+        <p class="mode-hint">
+          Select challenges to re-roll &mdash; {{ selectedIds().length }} selected
+        </p>
+        <div class="mode-actions">
+          <button class="btn btn-secondary" (click)="cancelMode()">Cancel</button>
+          <button
+            class="btn btn-primary"
+            [disabled]="selectedIds().length === 0"
+            (click)="confirmMulligan()"
+          >
+            Re-roll ({{ selectedIds().length }})
+          </button>
+        </div>
+      </div>
+    }
+
+    @if (mode() === 'victory') {
+      <div class="mode-bar">
+        <p class="mode-hint">
+          Select {{ victoryLimit() === 1 ? '1 incomplete challenge' : 'up to 2 incomplete challenges' }}
+          &mdash; {{ selectedIds().length }}/{{ victoryLimit() }}
+        </p>
+        <div class="mode-actions">
+          <button class="btn btn-secondary" (click)="cancelMode()">Cancel</button>
+          <button
+            class="btn btn-primary"
+            [disabled]="selectedIds().length === 0"
+            (click)="confirmVictory()"
+          >
+            Confirm ({{ selectedIds().length }}/2)
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <footer class="dashboard-footer">
+    <app-admin-reset />
+  </footer>
+
+  @if (detailChallenge()) {
+    <app-challenge-detail
+      [challenge]="detailChallenge()!"
+      (close)="closeDetail()"
+      (complete)="onChallengeComplete($event)"
+      (startMinigame)="onStartMinigame($event)"
+    />
+  }
+
+  @if (showLevelUpModal()) {
+    <div class="overlay">
+      <div class="modal level-up-modal">
+        <div class="prize-box">
+          <p class="prize-text">Take 1 Prize Card from your side to your hand!</p>
+        </div>
+
+        @if (service.hasNextLevel()) {
+          <h2 class="modal-title">Level Complete!</h2>
+          <p class="modal-body">
+            You advance to Level {{ service.level() + 1 }}.
+            A new Mulligan is available.
+          </p>
+          <button class="btn btn-primary btn-block" (click)="advanceLevel()">
+            Next Level &rarr;
+          </button>
+        } @else {
+          <h2 class="modal-title">Congratulations!</h2>
+          <p class="modal-body">
+            You have completed all available challenge levels.
+            More levels coming soon.
+          </p>
+          <button class="btn btn-primary btn-block" (click)="advanceLevel()">
+            Restart Game
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  @if (prizeToast()) {
+    <div class="prize-toast" role="status">
+      Take 1 Prize Card from your side to your hand!
+    </div>
+  }
+
+  @if (cheatToast()) {
+    <div class="cheat-toast" role="status">
+      🎮 Cheat aktiviert! Mulligan freigeschaltet.
+    </div>
+  }
+</div>

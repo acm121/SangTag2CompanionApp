@@ -1,0 +1,23 @@
+<div class="field-visual">
+  <div class="field-grid">
+    @for (row of rows(); track $index) {
+      @for (cell of row; track $index) {
+        <div class="zone"
+             [class.zone--active]="cell.state === 'active'"
+             [class.zone--lava]="cell.state === 'lava'"
+             [class.zone--empty]="cell.state === 'empty'"
+             [class.zone--extra]="cell.isExtra">
+          @if (cell.state === 'lava') {
+            <span class="zone-flame">🔥</span>
+          } @else if (cell.state === 'active') {
+            <span class="zone-label">{{ cell.label }}</span>
+          }
+        </div>
+      }
+    }
+  </div>
+  <div class="field-legend">
+    <span class="legend-item legend-item--active">Erlaubt</span>
+    <span class="legend-item legend-item--lava">🔥 Lava</span>
+  </div>
+</div>
